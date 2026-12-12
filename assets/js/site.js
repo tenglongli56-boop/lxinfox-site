@@ -1,0 +1,94 @@
+/* lxinfox.com — site.js (no dependencies, no tracking) */
+(function () {
+  var WA = "8618166126621", MAIL = "litenglong@lxinfox.com";
+  var wa = function (t) { return "https://wa.me/" + WA + "?text=" + encodeURIComponent(t); };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+
+  // mobile menu
+  var btn = document.querySelector(".menu-btn"), nav = document.getElementById("nav");
+  if (btn && nav) btn.addEventListener("click", function () {
+    var open = nav.classList.toggle("open");
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    btn.textContent = open ? "Close" : "Menu";
+  });
+
+  // product selector (/products/)
+  var pd = document.getElementById("pdata");
+  if (pd) {
+    var P = JSON.parse(pd.textContent);
+    var f = function (id) { return document.getElementById(id); };
+    var kg = function (g) { return g >= 1000 ? (Math.round(g / 10) / 100) + " kg" : g + " g"; };
+    var run = function () {
+      var j = +f("fJ").value, s = f("fS").value, w = +f("fP").value, g = f("fG").value;
+      var r = P.filter(function (p) { return p.j >= j && (s === "any" || p.a) && p.w <= w && (g === "any" || p.g); });
+      var out = f("selout");
+      if (!r.length) {
+        out.innerHTML = '<div class="sel-res"><span>No single terminal matches all of these. We may be able to adapt one.</span><a class="btn wa sm" target="_blank" rel="noopener" href="' +
+          wa("Hello INFOX, I need a terminal for up to " + j + " jammers" + (s === "yes" ? " with anti-spoofing" : "") + ", platform limit " + (w > 99999 ? "none" : kg(w)) + ".") + '">Ask us on WhatsApp</a></div>';
+        return;
+      }
+      out.innerHTML = r.slice(0, 3).map(function (p) {
+        return '<div class="sel-res"><div><span class="mono">' + esc(p.m) + '</span>' + (p.a ? ' <span class="tag as">AJ + AS</span>' : ' <span class="tag">AJ</span>') +
+          '<br><span class="note">' + p.e + " elements · up to " + p.j + " jammers · ≤ " + kg(p.w) + " · ≤ " + p.p + " W · " + esc(p.sig) + '</span></div>' +
+          '<div class="btns" style="margin:0"><a class="btn sm" href="/products/' + p.s + '/">View</a><a class="btn wa sm" target="_blank" rel="noopener" href="' +
+          wa("Hello INFOX, I'm interested in " + p.m + ".") + '">WhatsApp</a></div></div>';
+      }).join("") + (r.length > 3 ? '<p class="note">+' + (r.length - 3) + " more match. <a href=\"/products/compare/\">Compare all</a></p>" : "");
+    };
+    ["fJ", "fS", "fP", "fG"].forEach(function (id) { f(id).addEventListener("change", run); });
+    run();
+  }
+
+  // contact form (/contact/): ?model= prefill. With a Web3Forms access key (data-key) it posts to Web3Forms,
+  // which emails the request to the inbox the key was created for; without a key, or if the post fails, it opens the visitor's email app.
+  var form = document.getElementById("rfq");
+  if (form) {
+    var m = new URLSearchParams(location.search).get("model"), sel = document.getElementById("fmodel");
+    if (m && sel && sel.querySelector('option[value="' + m.replace(/[^a-z0-9-]/g, "") + '"]')) sel.value = m;
+    var key = form.getAttribute("data-key"), btn = form.querySelector('button[type="submit"]');
+    function fallback(model, body) {
+      location.href = "mailto:" + MAIL + "?subject=" + encodeURIComponent("Request – " + model) + "&body=" + encodeURIComponent(body);
+      document.getElementById("rfq-ok").style.display = "block";
+    }
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (form.elements["website"].value) return; // honeypot
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+      var model = sel.options[sel.selectedIndex].text, v = function (n) { return form.elements[n] ? form.elements[n].value.trim() : ""; };
+      var rows = [["Name", "name"], ["Company", "company"], ["Email", "email"], ["Phone / WhatsApp", "phone"], ["Country / region", "country"],
+        ["Platform", "platform"], ["Quantity", "quantity"], ["Mounting space / weight", "envelope"], ["Interference expected", "rf_environment"]];
+      var body = rows.map(function (r) { return r[0] + ": " + v(r[1]); }).join("\n") + "\nTerminal: " + model + "\n\n" + v("message") + "\n\n(sent from lxinfox.com)";
+      if (!key) { fallback(model, body); return; }
+      btn.disabled = true; btn.textContent = "Sending…";
+      var data = {access_key: key, subject: "lxinfox.com request – " + model + " – " + v("company"), from_name: "lxinfox.com", replyto: v("email")};
+      rows.forEach(function (r) { if (r[1] !== "name" && r[1] !== "email") data[r[0]] = v(r[1]); });
+      data["Terminal of interest"] = model; data["What must the system do"] = v("message"); data["Consent to be contacted"] = "yes"; data["Page"] = location.href;
+      data.email = v("email"); data.name = v("name");
+      fetch("https://api.web3forms.com/submit", {method: "POST", headers: {"Content-Type": "application/json", "Accept": "application/json"},
+        body: JSON.stringify(data)})
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          if (!j.success) throw new Error("send failed");
+          form.querySelectorAll("label,button,h2,p.note").forEach(function (x) { x.style.display = "none"; });
+          var ok = document.getElementById("rfq-sent"); if (ok) ok.style.display = "block";
+        })
+        .catch(function () { btn.disabled = false; btn.textContent = "Send request"; fallback(model, body); });
+    });
+  }
+})();
+
+/* product gallery: thumbnails swap the main photo (A-02) */
+(function () {
+  var g = document.querySelector(".gallery[data-base]");
+  if (!g) return;
+  var base = g.getAttribute("data-base"), main = g.querySelector(".gmain");
+  g.addEventListener("click", function (e) {
+    var t = e.target.closest(".gthumb");
+    if (!t) return;
+    var k = t.getAttribute("data-k"), src = main.querySelector("source"), img = main.querySelector("img");
+    src.srcset = base + k + "-600.webp 600w, " + base + k + ".webp 1200w";
+    img.srcset = base + k + "-600.jpg 600w, " + base + k + ".jpg 1200w";
+    img.src = base + k + "-600.jpg";
+    img.alt = t.getAttribute("aria-label").replace("Show ", "").replace(" view", "") + " view";
+    g.querySelectorAll(".gthumb").forEach(function (x) { x.classList.toggle("on", x === t); });
+  });
+})();
