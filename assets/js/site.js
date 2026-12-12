@@ -53,7 +53,7 @@
       e.preventDefault();
       if (form.elements["website"].value) return; // honeypot
       if (!form.checkValidity()) { form.reportValidity(); return; }
-      var model = sel.options[sel.selectedIndex].text, v = function (n) { return form.elements[n] ? form.elements[n].value.trim() : ""; };
+      var model = sel.options[sel.selectedIndex].getAttribute("data-m") || "Not sure yet", v = function (n) { return form.elements[n] ? form.elements[n].value.trim() : ""; };
       var rows = [["Name", "name"], ["Company", "company"], ["Email", "email"], ["Phone / WhatsApp", "phone"], ["Country / region", "country"],
         ["Platform", "platform"], ["Quantity", "quantity"], ["Mounting space / weight", "envelope"], ["Interference expected", "rf_environment"]];
       var body = rows.map(function (r) { return r[0] + ": " + v(r[1]); }).join("\n") + "\nTerminal: " + model + "\n\n" + v("message") + "\n\n(sent from lxinfox.com)";
