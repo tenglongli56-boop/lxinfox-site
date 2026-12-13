@@ -15,11 +15,11 @@
 <h2>Serial mode: the terminal is your GNSS receiver</h2>
 <p>The terminal computes the position itself and sends it over a TTL serial link as NMEA 0183; most models also output UBX. You connect it to the GNSS input of the flight controller or navigation computer, in place of the receiver used today.</p>
 <p>Choose serial mode when:</p>
-<ul><li>your autopilot or navigation computer accepts an external GNSS receiver over a serial port</li><li>you want one unit that delivers the position, with nothing else to change</li></ul>
+<ul><li>your autopilot or navigation computer accepts an external GNSS receiver over a serial port</li><li>you want one unit that delivers the position, without a separate receiver in the chain</li></ul>
 <p>Check before you choose:</p>
 <ul><li><b>Protocol.</b> NMEA 0183 is on every model. UBX is also on the TX-S65, TX2501, TX2511, TX2512, TX2609 and TX-8AT, but not on the TX-009Pro models or the TX2504.</li><li><b>Signal level.</b> The serial link is TTL level. An RS-232 or RS-422 input needs a level converter.</li><li><b>Settings.</b> Tell us the baud rate and messages your input expects, and we will confirm the configuration.</li></ul>
 <h2>RF mode: the terminal sits in front of your receiver</h2>
-<p>The terminal passes the cleaned GNSS signal out of its SMA RF port to the antenna input of your existing receiver. The receiver, its firmware and its connection to the platform stay as they are.</p>
+<p>The terminal passes the cleaned GNSS signal out of its SMA RF port to the antenna input of your existing receiver. The receiver, its firmware and its connection to the platform can normally stay as they are, once the points below are checked.</p>
 <p>Choose RF mode when:</p>
 <ul><li>the receiver is already integrated and qualified on the platform and has to stay</li><li>the receiver is built into the airframe, and you replace only the antenna</li><li>you protect a timing receiver at a fixed site</li></ul>
 <p>Check before you choose:</p>

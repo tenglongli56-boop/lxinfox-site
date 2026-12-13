@@ -417,7 +417,7 @@ a.fcard:hover{border-color:#5d6874;color:#fff}
 .asm-chip:hover{background:#fff;color:#0a0d10}
 .asm-idx{position:absolute;right:16px;bottom:14px;z-index:2;color:#7d8a97;font:500 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;pointer-events:none}
 .asm figcaption{margin-top:12px;font-size:14px;line-height:1.55;color:#9aa6b2}
-.asm-hint{display:none}.asm.live .asm-hint{display:inline}
+.asm-hint{display:none}.asm.is-ready .asm-hint{display:inline}
 /* product page: in-page links */
 .pnav{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:40px;padding-top:18px;border-top:1px solid #232b33;font:500 13px var(--mono);letter-spacing:.08em;text-transform:uppercase}
 .pnav a{color:#c9d1d9;text-decoration:none}.pnav a:hover{color:#fff;text-decoration:underline}

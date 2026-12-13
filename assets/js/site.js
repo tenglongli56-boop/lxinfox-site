@@ -120,8 +120,12 @@
       var fr = document.createElement("iframe");
       fr.src = e.target.getAttribute("data-src");
       fr.title = "Interactive 3D model of the TX-S65-4CH-SNB";
-      e.target.querySelector(".asm-box").appendChild(fr);
+      var box = e.target.querySelector(".asm-box");
+      // no WebGL (some locked-down or cloud browsers): the iframe never becomes ready; drop it after 60 s, the poster stays
+      try { var c = document.createElement("canvas"); if (!(c.getContext("webgl2") || c.getContext("webgl"))) return; } catch (x) { return; }
+      box.appendChild(fr);
       e.target.classList.add("live");
+      setTimeout(function () { if (!e.target.classList.contains("is-ready") && fr.parentNode) fr.parentNode.removeChild(fr); }, 60000);
     });
   }, {rootMargin: "400px"});
   fs.forEach(function (f) { io.observe(f); });
