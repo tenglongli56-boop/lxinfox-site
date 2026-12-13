@@ -92,3 +92,17 @@
     g.querySelectorAll(".gthumb").forEach(function (x) { x.classList.toggle("on", x === t); });
   });
 })();
+
+// phase 7b: start looping videos only when they scroll into view (preload="none" in the HTML)
+(function () {
+  var vs = document.querySelectorAll("video[autoplay][preload=none]");
+  if (!vs.length) return;
+  if (!("IntersectionObserver" in window)) { vs.forEach(function (v) { v.preload = "auto"; v.play && v.play().catch(function () {}); }); return; }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      var v = e.target;
+      if (e.isIntersecting) { v.preload = "auto"; var p = v.play(); if (p) p.catch(function () {}); } else { v.pause(); }
+    });
+  }, {rootMargin: "200px"});
+  vs.forEach(function (v) { v.removeAttribute("autoplay"); io.observe(v); });
+})();

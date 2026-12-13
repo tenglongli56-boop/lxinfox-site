@@ -359,3 +359,48 @@ a.fcard:hover{border-color:#5d6874;color:#fff}
 .ftr-mark{font:600 clamp(110px,25vw,380px)/.78 var(--disp);letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1px #34404b;text-align:center;
   margin-top:28px;user-select:none;white-space:nowrap;transform:translateY(14%);pointer-events:none}
 @media (max-width:720px){.ftr-mark{margin-top:16px}}
+
+/* ================= phase 7b: review fixes ================= */
+.ctablock .btn.wa{background:var(--ink);border-color:var(--ink);color:#fff}.ctablock .btn.wa:hover{filter:none;background:#000}
+.ctablock .btn.wa::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--wa);display:inline-block}
+.pimg.cover{position:relative;aspect-ratio:16/10;background:var(--ink)}.pimg.cover img{width:100%;height:100%;object-fit:cover}
+.ill{position:absolute;left:0;bottom:0;background:rgba(10,13,16,.78);color:#dfe4e9;font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:5px 9px}
+.apps4 .pcard h3{font-size:19px}
+.realfig img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.realfig figcaption a{font-weight:600}
+.realcard{display:block;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line)}
+.realcard img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.realcard span{display:block;padding:12px 14px;font:500 14px/1.4 var(--body)}
+.realcard:hover{border-color:var(--ink)}
+.threats>div{display:flex;flex-direction:column}.threats>div figure{margin-top:auto;padding-top:22px}
+.built-img{aspect-ratio:auto;background:none;overflow:visible}.built-img .realfig img{aspect-ratio:4/3}
+
+/* ================= phase 7c ================= */
+/* threat banners: source tag */
+.tban .ill{left:auto;right:0;bottom:0;font-style:normal}
+/* portrait covers in 16:9 cards: whole poster on a blurred copy */
+.pimg.ins.portrait{overflow:hidden}
+.pimg.ins.portrait img{position:relative;z-index:1;object-fit:contain}
+.pimg.ins.portrait img.bg{position:absolute;inset:-10%;width:120%;height:120%;object-fit:cover;filter:blur(18px) brightness(.55);z-index:0}
+/* mobile hero: show the whole terminal */
+@media (max-width:720px){.hero-bg{height:340px;bottom:auto}.hero-bg img{object-position:86% 42%}
+  .hero::after{background:linear-gradient(0deg,#05080b 0%,#05080b calc(100% - 330px),rgba(5,8,11,.35) calc(100% - 200px),rgba(5,8,11,0) 100%)}
+  .hero-in{padding-top:300px}}
+/* product page: dark top */
+.sec.pdp{padding:26px 0 clamp(48px,6vw,80px)}
+.sec.pdp .crumbs{padding:0 0 28px;color:#8f9aa6}.sec.pdp .crumbs a{color:#b9c2cb}
+.sec.pdp h1{color:#fff}
+.sec.pdp .gmain{background:radial-gradient(ellipse at 50% 45%,#fff 0%,#eef1f4 55%,#d5dce2 100%);border:0}
+.sec.pdp .gmain img{mix-blend-mode:multiply}
+.sec.pdp .gthumb{border-color:#2b333c}.sec.pdp .gthumb.on,.sec.pdp .gthumb:hover{border-color:#fff}
+.sec.pdp .facts{border-color:#2b333c}
+.sec.pdp .facts div{background:transparent;border-color:#2b333c}
+.sec.pdp .facts b{color:#fff;font-size:clamp(26px,2.6vw,34px);letter-spacing:-.02em}
+.sec.pdp .facts span{color:#9aa6b2}
+.sec.pdp .jsline{color:#b9c2cb}
+.sec.pdp .eyebrow{color:#ff6b6c}
+
+/* 7c: technology chart must not widen the page on phones */
+.chart{overflow-x:auto;max-width:100%}.chart svg{max-width:100%;height:auto}
+.g2>*,.g3>*,.g4>*{min-width:0}
+.sec.pdp .facts b{font-size:clamp(22px,2.1vw,28px);white-space:nowrap}
