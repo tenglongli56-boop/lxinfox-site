@@ -106,3 +106,23 @@
   }, {rootMargin: "200px"});
   vs.forEach(function (v) { v.removeAttribute("autoplay"); io.observe(v); });
 })();
+
+// phase 7d: TX-S65 3D assembly. The poster image is in the HTML; the interactive model (~6 MB) loads only on
+// wide screens without reduced motion, once the figure comes near the viewport.
+(function () {
+  var fs = document.querySelectorAll("[data-asm]");
+  if (!fs.length || !("IntersectionObserver" in window)) return;
+  if (!window.matchMedia("(min-width: 901px)").matches || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      var fr = document.createElement("iframe");
+      fr.src = e.target.getAttribute("data-src");
+      fr.title = "Interactive 3D model of the TX-S65-4CH-SNB";
+      e.target.querySelector(".asm-box").appendChild(fr);
+      e.target.classList.add("live");
+    });
+  }, {rootMargin: "400px"});
+  fs.forEach(function (f) { io.observe(f); });
+})();

@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TX-S65-4CH-SNB 3D model | INFOX</title><meta name="robots" content="noindex">
+<style>
+  html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent}
+  #c{display:block;width:100%;height:100%;touch-action:none;outline:none}
+  #lens{position:fixed;left:0;top:0;width:256px;height:256px;margin:-128px 0 0 -128px;border-radius:50%;pointer-events:none;opacity:0;transform:translate3d(-999px,-999px,0) scale(.02);transition:opacity .2s ease;will-change:transform;background:radial-gradient(closest-side,rgba(255,255,255,.03) 0 60%,rgba(255,255,255,.10) 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),inset 0 0 30px rgba(255,255,255,.12),0 0 0 1px rgba(10,13,16,.55),0 0 20px rgba(10,13,16,.28)}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="lens" aria-hidden="true"></div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "./three/three.module.js",
+    "three/addons/": "./three/"
+  }
+}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+
+const ANIM = [{"n": "BASE_01", "o": [0.0, -29.5, -0.0], "s": 12, "e": 32}, {"n": "BASE_FOOT_01", "o": [0.0, -28.5, -0.0], "s": 15, "e": 35}, {"n": "BASE_FOOT_02", "o": [0.0, -28.5, -0.0], "s": 16, "e": 36}, {"n": "BASE_FOOT_03", "o": [0.0, -28.5, -0.0], "s": 17, "e": 37}, {"n": "BASE_FOOT_04", "o": [0.0, -28.5, -0.0], "s": 18, "e": 38}, {"n": "BASE_FOOT_05", "o": [0.0, -28.5, -0.0], "s": 19, "e": 39}, {"n": "BASE_FOOT_06", "o": [0.0, -28.5, -0.0], "s": 20, "e": 40}, {"n": "BASE_FOOT_07", "o": [0.0, -28.5, -0.0], "s": 21, "e": 41}, {"n": "BASE_FOOT_08", "o": [0.0, -28.5, -0.0], "s": 22, "e": 42}, {"n": "STANDOFF_01", "o": [0.0, 17.5, -0.0], "s": 23, "e": 43}, {"n": "STANDOFF_02", "o": [0.0, 17.5, -0.0], "s": 24, "e": 44}, {"n": "STANDOFF_03", "o": [0.0, 17.5, -0.0], "s": 25, "e": 45}, {"n": "STANDOFF_04", "o": [0.0, 17.5, -0.0], "s": 26, "e": 46}, {"n": "STANDOFF_05", "o": [0.0, 17.5, -0.0], "s": 27, "e": 47}, {"n": "STANDOFF_06", "o": [0.0, 17.5, -0.0], "s": 28, "e": 48}, {"n": "STANDOFF_07", "o": [0.0, 17.5, -0.0], "s": 29, "e": 49}, {"n": "STANDOFF_08", "o": [0.0, 17.5, -0.0], "s": 30, "e": 50}, {"n": "STANDOFF_09", "o": [0.0, 17.5, -0.0], "s": 31, "e": 51}, {"n": "STANDOFF_10", "o": [0.0, 17.5, -0.0], "s": 32, "e": 52}, {"n": "CORNER_BOSS_01", "o": [0.0, -32.5, -0.0], "s": 121, "e": 141}, {"n": "CORNER_BOSS_02", "o": [0.0, -32.5, -0.0], "s": 122, "e": 142}, {"n": "CORNER_BOSS_03", "o": [0.0, -32.5, -0.0], "s": 123, "e": 143}, {"n": "CORNER_BOSS_04", "o": [0.0, -32.5, -0.0], "s": 124, "e": 144}, {"n": "FEED_CUP_01", "o": [0.0, 16.5, -0.0], "s": 41, "e": 61}, {"n": "FEED_CUP_02", "o": [0.0, 16.5, -0.0], "s": 42, "e": 62}, {"n": "FEED_CUP_03", "o": [0.0, 16.5, -0.0], "s": 43, "e": 63}, {"n": "FEED_CUP_04", "o": [0.0, 16.5, -0.0], "s": 44, "e": 64}, {"n": "FEED_CUP_05", "o": [0.0, 16.5, -0.0], "s": 45, "e": 65}, {"n": "FEED_PIN_01", "o": [0.0, 16.5, -0.0], "s": 46, "e": 66}, {"n": "FEED_PIN_02", "o": [0.0, 16.5, -0.0], "s": 47, "e": 67}, {"n": "FEED_PIN_03", "o": [0.0, 16.5, -0.0], "s": 48, "e": 68}, {"n": "FEED_PIN_04", "o": [0.0, 16.5, -0.0], "s": 49, "e": 69}, {"n": "FEED_PIN_05", "o": [0.0, 16.5, -0.0], "s": 50, "e": 70}, {"n": "HEADER_PIN_01", "o": [0.0, 16.5, -0.0], "s": 64, "e": 84}, {"n": "HEADER_PIN_02", "o": [0.0, 16.5, -0.0], "s": 65, "e": 85}, {"n": "HEADER_PIN_03", "o": [0.0, 16.5, -0.0], "s": 66, "e": 86}, {"n": "HEADER_PIN_04", "o": [0.0, 16.5, -0.0], "s": 67, "e": 87}, {"n": "HEADER_PIN_05", "o": [0.0, 16.5, -0.0], "s": 68, "e": 88}, {"n": "HEADER_PIN_06", "o": [0.0, 16.5, -0.0], "s": 69, "e": 89}, {"n": "INSULATOR_POST_01", "o": [0.0, 16.5, -0.0], "s": 33, "e": 53}, {"n": "INSULATOR_POST_02", "o": [0.0, 16.5, -0.0], "s": 34, "e": 54}, {"n": "WASHER_FLAT_01", "o": [0.0, 16.0, -0.0], "s": 35, "e": 55}, {"n": "WASHER_FLAT_02", "o": [0.0, 16.0, -0.0], "s": 36, "e": 56}, {"n": "WASHER_SPLIT_01", "o": [0.0, 16.5, -0.0], "s": 37, "e": 57}, {"n": "WASHER_SPLIT_02", "o": [0.0, 16.5, -0.0], "s": 38, "e": 58}, {"n": "PCB_SUBSTRATE_01", "o": [0.0, 15.0, -0.0], "s": 53, "e": 73}, {"n": "PCB_GND_FRAME_01", "o": [0.0, 15.0, -0.0], "s": 53, "e": 73}, {"n": "PCB_IC_01", "o": [0.0, 14.5, -0.0], "s": 70, "e": 90}, {"n": "PCB_IC_02", "o": [0.0, 14.5, -0.0], "s": 71, "e": 91}, {"n": "PCB_IC_03", "o": [0.0, 14.5, -0.0], "s": 72, "e": 92}, {"n": "PCB_IC_04", "o": [0.0, 14.5, -0.0], "s": 73, "e": 93}, {"n": "PCB_IC_05", "o": [0.0, 14.5, -0.0], "s": 74, "e": 94}, {"n": "PCB_IC_06", "o": [0.0, 14.5, -0.0], "s": 75, "e": 95}, {"n": "PCB_IC_07", "o": [0.0, 14.5, -0.0], "s": 76, "e": 96}, {"n": "PCB_MODULE_01", "o": [0.0, 14.5, -0.0], "s": 77, "e": 97}, {"n": "PCB_LABEL_01", "o": [0.0, 14.5, -0.0], "s": 77, "e": 97}, {"n": "PCB_VIA_01", "o": [0.0, 15.0, -0.0], "s": 53, "e": 73}, {"n": "PCB_VIA_02", "o": [0.0, 15.0, -0.0], "s": 53, "e": 73}, {"n": "PCB_VIA_03", "o": [0.0, 15.0, -0.0], "s": 53, "e": 73}, {"n": "PCB_VIA_04", "o": [0.0, 15.0, -0.0], "s": 53, "e": 73}, {"n": "PCB_VIA_05", "o": [0.0, 15.0, -0.0], "s": 53, "e": 73}, {"n": "PCB_VIA_06", "o": [0.0, 15.0, -0.0], "s": 53, "e": 73}, {"n": "PCB_VIA_07", "o": [0.0, 15.0, -0.0], "s": 53, "e": 73}, {"n": "PCB_VIA_08", "o": [0.0, 15.0, -0.0], "s": 53, "e": 73}, {"n": "PCB_VIA_09", "o": [0.0, 15.0, -0.0], "s": 53, "e": 73}, {"n": "PCB_VIA_10", "o": [0.0, 15.0, -0.0], "s": 53, "e": 73}, {"n": "PCB_COAX_01", "o": [0.0, 15.0, -0.0], "s": 56, "e": 76}, {"n": "PCB_COAX_02", "o": [0.0, 15.0, -0.0], "s": 57, "e": 77}, {"n": "PCB_COAX_03", "o": [0.0, 15.0, -0.0], "s": 58, "e": 78}, {"n": "PCB_COAX_04", "o": [0.0, 15.0, -0.0], "s": 59, "e": 79}, {"n": "PCB_COAX_05", "o": [0.0, 15.0, -0.0], "s": 60, "e": 80}, {"n": "PCB_COAX_06", "o": [0.0, 15.0, -0.0], "s": 61, "e": 81}, {"n": "PATCH_01", "o": [0.0, 14.5, -0.0], "s": 84, "e": 104}, {"n": "PATCH_02", "o": [0.0, 14.5, -0.0], "s": 85, "e": 105}, {"n": "PATCH_03", "o": [0.0, 14.5, -0.0], "s": 86, "e": 106}, {"n": "PATCH_04", "o": [0.0, 14.5, -0.0], "s": 87, "e": 107}, {"n": "PATCH_SCREW_01", "o": [0.0, 15.0, -0.0], "s": 90, "e": 110}, {"n": "PATCH_SCREW_02", "o": [0.0, 15.0, -0.0], "s": 91, "e": 111}, {"n": "PATCH_SCREW_03", "o": [0.0, 15.0, -0.0], "s": 92, "e": 112}, {"n": "PATCH_SCREW_04", "o": [0.0, 15.0, -0.0], "s": 93, "e": 113}, {"n": "PATCH_SCREW_05", "o": [0.0, 15.0, -0.0], "s": 94, "e": 114}, {"n": "PATCH_SCREW_06", "o": [0.0, 15.0, -0.0], "s": 95, "e": 115}, {"n": "PATCH_SCREW_07", "o": [0.0, 15.0, -0.0], "s": 96, "e": 116}, {"n": "PATCH_SCREW_08", "o": [0.0, 15.0, -0.0], "s": 97, "e": 117}, {"n": "PATCH_SCREW_09", "o": [0.0, 15.0, -0.0], "s": 98, "e": 118}, {"n": "PATCH_SCREW_10", "o": [0.0, 15.0, -0.0], "s": 99, "e": 119}, {"n": "PATCH_SCREW_11", "o": [0.0, 15.0, -0.0], "s": 100, "e": 120}, {"n": "PATCH_SCREW_12", "o": [0.0, 15.0, -0.0], "s": 101, "e": 121}, {"n": "PATCH_SCREW_13", "o": [0.0, 15.0, -0.0], "s": 102, "e": 122}, {"n": "PATCH_SCREW_14", "o": [0.0, 15.0, -0.0], "s": 103, "e": 123}, {"n": "PATCH_SCREW_15", "o": [0.0, 15.0, -0.0], "s": 104, "e": 124}, {"n": "PATCH_SCREW_16", "o": [0.0, 15.0, -0.0], "s": 105, "e": 125}, {"n": "CONN_MULTIPIN_01", "o": [-22.0, 0.0, -0.0], "s": 108, "e": 128}, {"n": "CONN_SMA_01", "o": [-19.0, 0.0, -0.0], "s": 109, "e": 129}, {"n": "RF_FLANGE_SET_01", "o": [-17.5, 0.0, -0.0], "s": 110, "e": 130}, {"n": "RF_FLANGE_SET_02", "o": [-17.5, 0.0, -0.0], "s": 111, "e": 131}, {"n": "RF_FLANGE_SET_03", "o": [-17.5, 0.0, -0.0], "s": 112, "e": 132}, {"n": "RF_FLANGE_SET_04", "o": [-17.5, 0.0, -0.0], "s": 113, "e": 133}, {"n": "RF_FLANGE_SET_05", "o": [-17.5, 0.0, -0.0], "s": 114, "e": 134}, {"n": "RF_FLANGE_SET_06", "o": [-17.5, 0.0, -0.0], "s": 115, "e": 135}, {"n": "FRAME_01", "o": [0.0, 17.5, -0.0], "s": 81, "e": 101}, {"n": "LID_01", "o": [0.0, 14.5, -0.0], "s": 118, "e": 138}, {"n": "PCB_DECOR_01", "o": [0.0, 15.0, -0.0], "s": 53, "e": 73}];
+const CAM = {"pos": [-21.043663024902344, 13.085004806518555, 30.530426025390625], "target": [-2.7254059314727783, -2.180208683013916, -0.0], "up": [0, 1, 0], "fov_deg": 35.0};
+const FPS = 38.4; // 0.6x duration => 1.67x speed (was 24)
+const DURATION = 4.375; // 168 frames @38.4fps = 4.375s (was 7.00s)
+
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true});
+renderer.setClearColor(0x000000, 0);
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.0;
+
+const scene = new THREE.Scene();
+scene.background = null;
+
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+const camera = new THREE.PerspectiveCamera(CAM.fov_deg, 1, 0.1, 2000);
+camera.position.set(CAM.pos[0], CAM.pos[1], CAM.pos[2]);
+camera.up.set(CAM.up[0], CAM.up[1], CAM.up[2]);
+camera.lookAt(CAM.target[0], CAM.target[1], CAM.target[2]);
+
+scene.add(new THREE.HemisphereLight(0xffffff, 0x202830, 0.6));
+const key = new THREE.DirectionalLight(0xffffff, 1.1);
+key.position.set(1, 2, 1.5);
+scene.add(key);
+const fill = new THREE.DirectionalLight(0x88aaff, 0.4);
+fill.position.set(-1.5, -1, -1);
+scene.add(fill);
+
+// ---- load the inlined GLB ----------------------------------------------------
+const loader = new GLTFLoader();
+fetch('s65.glb').then(r => r.arrayBuffer()).then(buf => loader.parse(buf, '', (gltf) => {
+  const root = gltf.scene;
+  scene.add(root); window.__s65Root = root;
+
+  const byName = {};
+  // multi-primitive nodes (PCB_DECOR_01) are Groups, not Meshes
+  root.traverse(o => { if (o.name && !(o.name in byName)) byName[o.name] = o; });
+  const parts = [];
+  for (const a of ANIM) {
+    const o = byName[a.n];
+    if (!o) continue;
+    o.matrixAutoUpdate = true;
+    // base = assembled position (read from the GLB); o = approach offset
+    parts.push({obj:o, base:o.position.clone(), o:a.o, s:a.s, e:a.e});
+  }
+
+  // assembly: at k=0 the part is separated (base + o); at k=1 it is assembled (base)
+  function applyAt(tSec){
+    const f = tSec * FPS;
+    for (const p of parts){
+      let k = 0;
+      if (f > p.s) k = Math.min(1, (f - p.s) / (p.e - p.s));
+      k = k * k * (3 - 2 * k);                 // smoothstep
+      const m = 1 - k;                          // separated -> assembled
+      p.obj.position.set(
+        p.base.x + p.o[0] * m,
+        p.base.y + p.o[1] * m,
+        p.base.z + p.o[2] * m);
+    }
+  }
+  applyAt(0);
+  window.__applyAt = applyAt;
+  window.__ready = true;
+}, (err) => { console.error('GLB parse failed', err); }));
+
+// ---- embedded runtime: parent-section gating + damped mouse-follow ----
+var parentWin = window.parent, parentDoc = parentWin.document;
+var parentMedia = window.frameElement ? window.frameElement.closest('[data-asm]') : null;
+var parentSec = parentMedia ? (parentMedia.closest('section') || parentMedia) : null;
+var parentIdx = parentMedia && parentMedia.querySelector('[data-idx]');
+var isStatic = parentWin.matchMedia('(max-width:640px)').matches ||
+               parentWin.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var START = 0.9375; // skip the empty opening frame (frame 36 @38.4fps)
+var ready = false, t = START, playing = false, staticMode = isStatic, follow = 0;
+var started = false, pinned = false;
+var ptrX = 0, ptrY = 0, curX = 0, curY = 0;
+var lastFrame = 0;
+var UP = new THREE.Vector3(0, 1, 0);
+var target = new THREE.Vector3(CAM.target[0], CAM.target[1], CAM.target[2]);
+var baseOffset = new THREE.Vector3(CAM.pos[0], CAM.pos[1], CAM.pos[2]).sub(target).multiplyScalar(1.12);
+var camOffset = new THREE.Vector3();
+var rightAxis = new THREE.Vector3();
+
+function clamp(v) { return Math.max(-1, Math.min(1, v)); }
+function renderAt(sec) {
+  t = Math.max(0, Math.min(DURATION, sec));
+  if (window.__ready) window.__applyAt(t);
+}
+function releasePointer() { ptrX = ptrY = 0; lensTW = 0; }
+
+// Map the pointer across the whole parent section, whether the event happens in
+// the parent document or inside this iframe. Sign is inverted on purpose.
+function mapPointer(clientX, clientY, fromFrame) {
+  updateXrayPoint(clientX, clientY, fromFrame);
+  if (isStatic || !parentSec) return;
+  if (fromFrame && window.frameElement) {
+    var fr = window.frameElement.getBoundingClientRect();
+    clientX += fr.left;
+    clientY += fr.top;
+  }
+  var r = parentSec.getBoundingClientRect();
+  var vt = Math.max(0, r.top), vb = Math.min(parentWin.innerHeight, r.bottom);
+  if (vb <= vt || clientX < r.left || clientX > r.right || clientY < vt || clientY > vb) {
+    releasePointer();
+    return;
+  }
+  ptrX = -clamp((clientX - r.left) / r.width * 2 - 1);
+  ptrY = -clamp((clientY - vt) / (vb - vt) * 2 - 1);
+}
+parentDoc.addEventListener('pointermove', function (e) { mapPointer(e.clientX, e.clientY, false); }, { passive: true });
+window.addEventListener('pointermove', function (e) { mapPointer(e.clientX, e.clientY, true); }, { passive: true });
+window.addEventListener('pointerleave', releasePointer);
+window.addEventListener('blur', releasePointer);
+parentDoc.addEventListener('pointerleave', releasePointer);
+
+// Playback is gated by the card being settled in the parent viewport.
+function gate(visible) {
+  pinned = visible;
+  if (isStatic) return;
+  if (visible) {
+    if (!started) {
+      started = true;
+      staticMode = false; playing = true; follow = 0;
+      renderAt(START);
+    } else if (t < DURATION) {
+      playing = true;
+    }
+  } else {
+    playing = false;
+    releasePointer();
+  }
+}
+if (!isStatic && parentMedia && parentWin.IntersectionObserver) {
+  var io = new parentWin.IntersectionObserver(function (entries) {
+    gate(entries[0].isIntersecting && entries[0].intersectionRatio >= 0.75);
+  }, { threshold: [0, 0.75, 1] });
+  io.observe(parentMedia);
+}
+if (isStatic) renderAt(DURATION);
+
+function loop(now) {
+  requestAnimationFrame(loop);
+  now = now || performance.now();
+  if (!lastFrame) lastFrame = now;
+  var dt = Math.max(0, Math.min(0.12, (now - lastFrame) / 1000));
+  lastFrame = now;
+  if (!ready && window.__ready) {
+    ready = true;
+    renderAt(t);
+    if (parentMedia) parentMedia.classList.add('is-ready');
+  }
+  if (!ready) return;
+  if (playing) {
+    renderAt(t + dt);
+    if (t >= DURATION) {
+      playing = false;
+      if (parentIdx) parentIdx.textContent = 'FIG. 00 / MOVE CURSOR';
+    }
+  }
+  var easePtr = 1 - Math.exp(-dt * 6);
+  var easeFollow = 1 - Math.exp(-dt * 2.2);
+  var easeRot = 1 - Math.exp(-dt * 5);
+  curX += (ptrX - curX) * easePtr;
+  curY += (ptrY - curY) * easePtr;
+  var assembled = !staticMode && t >= DURATION;
+  follow += ((assembled ? 1 : 0) - follow) * easeFollow;
+  camOffset.copy(baseOffset);
+  camOffset.applyAxisAngle(UP, curX * 0.51 * follow);
+  rightAxis.crossVectors(camOffset, UP).normalize();
+  camOffset.applyAxisAngle(rightAxis, -curY * 0.255 * follow);
+  camera.position.copy(target).add(camOffset);
+  camera.lookAt(target);
+  var root = window.__s65Root;
+  if (root) {
+    root.rotation.y += (-curX * 0.0675 * follow - root.rotation.y) * easeRot;
+    root.rotation.x += (curY * 0.0375 * follow - root.rotation.x) * easeRot;
+  }
+  tickXray(dt);
+  renderer.render(scene, camera);
+}
+function resize() {
+  var w = canvas.clientWidth || 482, h = canvas.clientHeight || 482;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+}
+window.addEventListener('resize', resize);
+resize();
+
+// ---- cursor x-ray: the lid turns transparent inside a fixed circle ---------
+var XRAY_MAX_R = 128;
+var xrayU = { cursor: { value: new THREE.Vector2(-9999, -9999) }, radius: { value: 0 }, active: { value: 0 } };
+var lensEl = document.getElementById('lens');
+var lensTX = -9999, lensTY = -9999, lensTW = 0;
+var lensX = 0, lensY = 0, lensR = 0;
+var xrayMats = [];
+
+function patchXrayMat(m, holeAlpha, tint) {
+  if (!m || xrayMats.indexOf(m) >= 0) return;
+  xrayMats.push(m);
+  if (holeAlpha != null) { m.transparent = true; m.depthWrite = true; }
+  var prevCompile = m.onBeforeCompile;
+  m.onBeforeCompile = function (shader) {
+    if (prevCompile) prevCompile.call(m, shader);
+    shader.uniforms.uXrayCursor = xrayU.cursor;
+    shader.uniforms.uXrayRadius = xrayU.radius;
+    shader.uniforms.uXrayActive = xrayU.active;
+    var body = ['uniform vec2 uXrayCursor;',
+      'uniform float uXrayRadius;',
+      'uniform float uXrayActive;',
+      ''].join('\n');
+    var inject = [
+      'float xrD = distance(gl_FragCoord.xy, uXrayCursor);',
+      'float xrWin = (uXrayActive > 0.0) ? (1.0 - smoothstep(uXrayRadius - 2.5, uXrayRadius + 2.5, xrD)) : 0.0;',
+      'float xrA = mix(1.0, ' + holeAlpha.toFixed(3) + ', xrWin);',
+      tint ? 'vec3 xrTint = vec3(0.78, 0.86, 0.94);' : '',
+      tint ? 'gl_FragColor.rgb = mix(gl_FragColor.rgb, mix(gl_FragColor.rgb, xrTint, 0.32), xrWin);' : '',
+      tint ? 'gl_FragColor.rgb += vec3(smoothstep(uXrayRadius - 5.0, uXrayRadius - 0.5, xrD) * xrWin * 0.42);' : '',
+      'gl_FragColor.a = xrA;',
+      ''].join('\n');
+    shader.fragmentShader = body + shader.fragmentShader.replace('#include <dithering_fragment>',
+      inject + '#include <dithering_fragment>');
+  };
+  m.needsUpdate = true;
+}
+
+function patchNodeMaterials(mesh, holeAlpha, tint) {
+  if (!mesh || !mesh.isMesh) return;
+  var wasArray = Array.isArray(mesh.material);
+  var mats = wasArray ? mesh.material : [mesh.material];
+  var cloned = mats.map(function (m) { var c = m.clone(); patchXrayMat(c, holeAlpha, tint); return c; });
+  mesh.material = wasArray ? cloned : cloned[0];
+  mesh.renderOrder = 20;
+}
+
+function initXray() {
+  var root = window.__s65Root;
+  if (!root) return;
+  // ONLY the lid turns to glass (alpha .50). FRAME_01 is kept at 80% opacity,
+  // everything else (PCB, patches, screws) stays fully opaque.
+  root.traverse(function (o) {
+    var nm = o.name || '';
+    var isLid = /^LID_01/.test(nm);
+    var isFrame = /^FRAME_01/.test(nm);
+    if (!isLid && !isFrame) return;
+    var hole = isLid ? 0.50 : 0.80;
+    if (o.isMesh) { patchNodeMaterials(o, hole, isLid); return; }
+    o.traverse(function (m) { if (m.isMesh) patchNodeMaterials(m, hole, isLid); });
+  });
+}
+function updateXrayPoint(clientX, clientY, fromFrame) {
+  if (isStatic || !window.frameElement) { lensTW = 0; return; }
+  if (fromFrame) { var f0 = window.frameElement.getBoundingClientRect(); clientX += f0.left; clientY += f0.top; }
+  var fr = window.frameElement.getBoundingClientRect();
+  var lx = clientX - fr.left, ly = clientY - fr.top;
+  if (lx < 0 || ly < 0 || lx > fr.width || ly > fr.height || t < DURATION - 0.05) { lensTW = 0; return; }
+  lensTX = lx; lensTY = ly;
+  lensTW = fr.width < 430 ? 78 : fr.width < 620 ? 112 : XRAY_MAX_R;
+}
+
+var xrayReady = false;
+function tickXray(dt) {
+  if (!xrayReady && window.__s65Root) { initXray(); xrayReady = true; }
+  var ePos = 1 - Math.exp(-dt * 10), eRad = 1 - Math.exp(-dt * 7);
+  if (lensTW > 0 && lensR < 2) { lensX = lensTX; lensY = lensTY; }
+  lensX += (lensTX - lensX) * ePos;
+  lensY += (lensTY - lensY) * ePos;
+  lensR += (lensTW - lensR) * eRad;
+  if (Math.abs(lensTW - lensR) < 0.6) lensR = lensTW;
+  var pr = renderer.getPixelRatio();
+  var hpx = canvas.height;
+  xrayU.cursor.value.set(lensX * pr, hpx - lensY * pr);
+  xrayU.radius.value = lensR * pr;
+  xrayU.active.value = lensR > 1.5 ? 1 : 0;
+  if (lensEl) {
+    var k = Math.max(0.02, lensR / XRAY_MAX_R);
+    lensEl.style.transform = 'translate3d(' + lensX.toFixed(1) + 'px,' + lensY.toFixed(1) + 'px,0) scale(' + k.toFixed(3) + ')';
+    lensEl.style.opacity = lensR > 4 ? 1 : 0;
+  }
+}
+loop(performance.now());
+window.__s65State = function () {
+  return { ready: ready, t: +t.toFixed(2), playing: playing, staticMode: staticMode,
+           pinned: pinned, follow: +follow.toFixed(3), ptr: [ptrX, ptrY], cam: camera.position.toArray() };
+};
+window.__s65Seek = function (sec, resume) {
+  staticMode = false; playing = !!resume; renderAt(sec);
+};
+</script>
+</body>
+</html>
