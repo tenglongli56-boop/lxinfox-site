@@ -505,3 +505,19 @@ html.tc-paused .tc-loop-fb,html.tc-paused .tc-stf svg .r{animation:none}
 .pd-view picture img{aspect-ratio:4/3;width:min(100%,453px)}
 .inst-g{row-gap:28px}.inst-g img{object-fit:cover;background:#e9edf1}.inst-g+.note{margin-top:14px}
 .rq-row .lb{white-space:nowrap}
+
+/* ---------- phase 9g (2026-12-14) ---------- */
+/* wide screens: content grid as wide as the header, so it lines up with the logo and product pages get a readable main column */
+:root{--max:1360px}
+/* open standards: landscape archive frame, taller panel, terminal kept in view at every width */
+.os-img{min-height:clamp(380px,31vw,600px)}.os-img img{object-position:49% 62%}
+@media (max-width:900px){.os-img{min-height:0;aspect-ratio:16/10}}
+/* case cards: image on top, readable title, the tag says what the picture is */
+.case{display:flex;flex-direction:column;min-height:0}
+.case-img{position:relative;display:block;aspect-ratio:16/10;clip-path:none}.case-img img{display:block}
+.case-tag{position:absolute;left:12px;bottom:12px;background:rgba(10,13,16,.84);color:#fff;font:500 10px/1 var(--mono);font-style:normal;letter-spacing:.1em;text-transform:uppercase;padding:7px 9px}
+.case-t{padding:18px 20px 22px;align-self:stretch;flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:14px;clip-path:polygon(0 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%)}
+.case-t b{font-size:15px;margin-bottom:0}
+.case-h{font-size:clamp(22px,2.2vw,28px)}
+/* pinned gallery: its .wrap sits in a column flexbox, so it shrank and centred once the grid widened */
+.appgal-pin>.wrap{width:100%}
