@@ -198,7 +198,7 @@
     var vb = [].slice.call(views.querySelectorAll(".pd-vbtn button")), vs = [].slice.call(views.querySelectorAll(".pd-view"));
     vb.forEach(function (b) {
       b.addEventListener("click", function () {
-        vs.forEach(function (v) { var on = v.dataset.v === b.dataset.v; v.classList.toggle("on", on); v.hidden = !on; });
+        vs.forEach(function (v) { var on = v.dataset.v === b.dataset.v; v.classList.toggle("on", on); v.hidden = !on; if (on) [].forEach.call(v.querySelectorAll("img[loading=lazy]"), function (i) { i.loading = "eager"; }); });
         vb.forEach(function (x) { var on = x === b; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on ? "true" : "false"); });
       });
     });
