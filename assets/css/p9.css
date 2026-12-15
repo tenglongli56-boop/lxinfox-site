@@ -739,3 +739,14 @@ span.nw,span.mdl{all:unset!important;white-space:nowrap!important}
 .mega{opacity:1;transform:none;clip-path:inset(0 0 100% 0);transition:clip-path .2s cubic-bezier(.22,1,.36,1),visibility 0s linear .2s}
 .nv.open .mega{opacity:1;transform:none;clip-path:inset(0 0 -140px 0);transition:clip-path .2s cubic-bezier(.22,1,.36,1)}
 @media (prefers-reduced-motion:reduce){.mega,.nv.open .mega{transition:none}}
+
+/* ===== phase 9m (2026-12-15): review of 9l ===== */
+/* product cards: since 9k "Anti-jamming" may not break, so the middle column of the module cards' strip must be at least as wide as the
+   label (it ran 9-35 px past its divider from 1366 px down, and on phones); the first column likewise ("Module, 32 g") */
+.prc-kv{grid-template-columns:minmax(min-content,.8fr) minmax(min-content,1fr) minmax(0,1.5fr)}
+/* footer bar: keep the right-hand links (Top ↑) clear of the floating WhatsApp button (52 px circle, 22 px from the edge) */
+@media (min-width:721px) and (max-width:1480px){.fbar .wrap{padding-right:96px}}
+/* /technology/ J/S table, now two columns; headers may wrap */
+table.t.js-v thead th{white-space:normal;width:50%}
+/* /technology/ chapter figures: two side-by-side columns only from 961 px; below that figure and table each take the full width */
+@media (max-width:960px){.tc-body .g2{grid-template-columns:minmax(0,1fr)}}
