@@ -532,9 +532,8 @@ html.tc-paused .tc-loop-fb,html.tc-paused .tc-stf svg .r{animation:none}
 .os-tag{top:18px;bottom:auto}
 .os-copy{padding:clamp(28px,3.4vw,84px) clamp(28px,6vw,90px)}
 @media (max-width:900px){.os-img{min-height:0;aspect-ratio:16/9}.os-copy{padding:32px 20px 40px}.os-tag{left:12px;top:12px;font-size:9.5px;letter-spacing:.06em;padding:6px 8px}}
-/* case cards: tag top-left, off the subject; the 16-element plate (a 4:3 photo) kept whole in the 16:10 frame; link text readable */
+/* case cards: tag top-left, off the subject; link text readable. The TX2512 card uses arr-tx2512c, a 16:10 image with the whole plate (assets_src/phase9h) */
 .case-tag{top:12px;bottom:auto}
-.case-img img[src*="arr-tx2512"]{object-position:50% 68%}
 .case-t i{font-size:11.5px;letter-spacing:.08em;color:var(--ink2)}
 /* product spec table: the global 240 px row-header width left Item half empty and squeezed Basis into 3-6 lines */
 table.t.spec3 thead th:first-child,table.t.spec3 tbody tr:not(.pd-grp)>th{width:24%}
@@ -559,3 +558,14 @@ table.t.spec3 thead th:last-child,table.t.spec3 tbody tr:not(.pd-grp)>td:last-ch
   table.t.rng-cards td[data-l]::before{content:attr(data-l);display:block;font:500 10px/1.7 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
   table.t.rng-cards tr.here{background:#fff3f2}
 }
+/* phones: a table that is still wider than the screen (case study data, J/S tables, About facts) keeps its first column in view while swiped */
+@media (max-width:600px){
+  .tbl-wrap table.t:not(.spec3):not(.rng-cards):not(.cmp) tr>:first-child{position:sticky;left:0;z-index:1;background:#fff;box-shadow:1px 0 0 var(--line)}
+  .tbl-wrap table.t:not(.spec3):not(.rng-cards):not(.cmp) thead tr>:first-child{background:var(--cool)}
+}
+/* phones: a soft shadow at the right edge of a table that can still be swiped, gone once it is scrolled to the end */
+@media (max-width:600px){
+  .tbl-wrap{background:linear-gradient(to left,#fff 45%,rgba(255,255,255,0)) right/30px 100% no-repeat local,radial-gradient(farthest-side at 100% 50%,rgba(10,13,16,.2),rgba(10,13,16,0)) right/14px 100% no-repeat scroll,#fff}
+}
+/* case study, FAQ and guide pages: breadcrumb and eyebrow sat 2 px apart */
+.gd-hero .crumbs{margin-bottom:18px}
