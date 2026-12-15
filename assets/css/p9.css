@@ -712,3 +712,24 @@ h2,h3,h4{text-wrap:balance}
 /* gallery card numbers sat straight on bright photos (down to 1.5:1): same dark chip as the Illustration tag */
 .agc-idx{top:12px;left:12px;padding:5px 7px 4px;background:rgba(10,13,16,.72);color:#fff;text-shadow:none;letter-spacing:.14em}
 @media (max-width:600px){.tbl-wrap .mdl{white-space:normal}}
+
+/* ===== phase 9k (2026-12-15): review of 9j ===== */
+/* header: solid, so nothing scrolls through it; menu switches without a cross-fade */
+.hdr{background:#080b0e;-webkit-backdrop-filter:none;backdrop-filter:none}
+.hdr.mega-sw .mega{transition:none!important}
+/* words that must not break at their hyphen or space (build.py typo). The build-time wrappers look exactly like the text
+   around them, whatever "x span{...}" rule is in scope (9j's .mdl was picked up by such rules in 8 places), and the run
+   wrapper <x-t> keeps a flex parent from splitting the sentence into separate items. _wrap9k.py checks both. */
+x-t{all:unset!important}
+span.nw,span.mdl{all:unset!important;white-space:nowrap!important}
+@media (max-width:600px){h1 span.mdl,h2 span.mdl,.display span.mdl,.tbl-wrap span.mdl{white-space:normal!important}}
+/* range table: the "this page" tag moves as one piece */
+.here-tag{display:inline-block;white-space:nowrap}
+/* gallery: the cycling 8th card carries its index above the stacked cards */
+.agc-swap>.agc-idx{z-index:20}
+/* company numbers: the circuit traces pass behind the figures, not through them */
+.why-nums b{display:inline-block;position:relative;z-index:1;background:#0b0e12;box-shadow:0 0 0 10px #0b0e12}
+.why-nums div>span{display:table;position:relative;z-index:1;background:#0b0e12;box-shadow:0 0 0 6px #0b0e12}
+/* technology: the chapter indicator only where it sits in the empty margin, never over the text */
+.tc-ind>span{display:none}
+@media (max-width:1759px){.tc-ind{display:none!important}}

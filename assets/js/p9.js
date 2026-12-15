@@ -67,15 +67,22 @@
   var items = [].slice.call(document.querySelectorAll(".nv"));
   var closeT;
   function closeAll(except) { items.forEach(function (n) { if (n !== except) n.classList.remove("open"); }); }
+  var hdr = document.querySelector(".hdr");
+  function openOne(n) {   // 9k: a switch between two open menus happens without the fade, so two panels never show through each other
+    var sw = items.some(function (x) { return x !== n && x.classList.contains("open"); });
+    if (sw && hdr) hdr.classList.add("mega-sw");
+    closeAll(n); n.classList.add("open");
+    if (sw && hdr) { void n.offsetWidth; requestAnimationFrame(function () { requestAnimationFrame(function () { hdr.classList.remove("mega-sw"); }); }); }
+  }
   items.forEach(function (n) {
     var t = n.querySelector(".nv-t");
-    n.addEventListener("mouseenter", function () { if (!fine.matches || innerWidth < 961) return; clearTimeout(closeT); closeAll(n); n.classList.add("open"); });
+    n.addEventListener("mouseenter", function () { if (!fine.matches || innerWidth < 961) return; clearTimeout(closeT); openOne(n); });
     n.addEventListener("mouseleave", function () { if (!fine.matches) return; closeT = setTimeout(function () { n.classList.remove("open"); }, 160); });
     t.addEventListener("click", function (e) {
       if (innerWidth < 961 || fine.matches) return;           // touch on wide screens: first tap opens
-      if (!n.classList.contains("open")) { e.preventDefault(); closeAll(n); n.classList.add("open"); }
+      if (!n.classList.contains("open")) { e.preventDefault(); openOne(n); }
     });
-    n.addEventListener("focusin", function () { if (innerWidth >= 961) { closeAll(n); n.classList.add("open"); } });
+    n.addEventListener("focusin", function () { if (innerWidth >= 961) openOne(n); });
   });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeAll(); });
   document.addEventListener("click", function (e) { if (!e.target.closest(".nv")) closeAll(); });
