@@ -12,6 +12,8 @@
   if (ann) {
     var key = "lx-ann:" + (ann.getAttribute("data-key") || "1");
     try { if (localStorage.getItem(key) === "1") ann.remove(); } catch (e) {}
+    var until = Date.parse(ann.getAttribute("data-until") || "");   // 9j: the bar also expires without a rebuild
+    if (until && Date.now() > until) ann.remove();
     var x = document.getElementById("ann-x");
     if (x) x.addEventListener("click", function () { try { localStorage.setItem(key, "1"); } catch (e) {} ann.remove(); });
   }
@@ -56,20 +58,23 @@
     raf = requestAnimationFrame(tick);
   }
 
-  /* ---- count-up for the big numbers ---- */
-  var counts = document.querySelectorAll("[data-count],[data-count-range]");
-  if (counts.length && !reduce && "IntersectionObserver" in window) {
-    var ease = function (t) { return 1 - Math.pow(1 - t, 3); };
+  /* ---- count-up for the big numbers (phase 9j) ----
+     The text in the page never changes: the running number is drawn by CSS (a registered <integer> property feeding a ::after counter),
+     so a screen reader, a crawler or an AI agent reading the page mid-animation still gets "300", not "166". Ranges (4–32) are not animated.
+     Without CSS.registerProperty the numbers simply stay static. */
+  var counts = document.querySelectorAll("[data-count]"), cnOK = false;
+  if (counts.length && !reduce && "IntersectionObserver" in window && window.CSS && CSS.registerProperty) {
+    try { CSS.registerProperty({name: "--cn", syntax: "<integer>", inherits: false, initialValue: "0"}); cnOK = true; } catch (e) { cnOK = /already|registered/i.test(String(e)); }
+  }
+  if (cnOK) {
     var run = function (el) {
-      var rng = el.getAttribute("data-count-range"), A = 0, B;
-      if (rng) { var pr = rng.split("-"); A = +pr[0]; B = +pr[1]; } else B = +el.getAttribute("data-count");
-      var t0 = null;
-      (function f(now) {
-        if (t0 === null) t0 = now;
-        var p = Math.min(1, (now - t0) / 1400), v = Math.round((rng ? A : 0) + (B - (rng ? A : 0)) * ease(p));
-        el.textContent = rng ? A + "–" + v : v;
-        if (p < 1) requestAnimationFrame(f);
-      })(performance.now());
+      var B = parseInt(el.getAttribute("data-count"), 10);
+      if (!(B > 0) || el.textContent.trim() !== String(B)) return;
+      el.style.setProperty("--cnc", getComputedStyle(el).color);
+      el.style.setProperty("--cn", "0"); el.classList.add("cnt-run");
+      void el.offsetWidth;
+      el.style.setProperty("--cn", String(B));
+      setTimeout(function () { el.classList.remove("cnt-run"); el.style.removeProperty("--cn"); el.style.removeProperty("--cnc"); }, 1700);
     };
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); run(e.target); } }); }, {threshold: .35});
     counts.forEach(function (el) { io.observe(el); });

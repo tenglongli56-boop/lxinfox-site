@@ -678,3 +678,37 @@ table.t.spec3 thead th:last-child,table.t.spec3 tbody tr:not(.pd-grp)>td:last-ch
 
 /* ---------- home: Built by INFOX sits closer to Latest ---------- */
 .sec.built9{padding-bottom:clamp(40px,4.5vw,60px)}
+
+/* ===================== phase 9j: review round 2 ===================== */
+/* count-up: the real figure stays in the text; the running number is a ::after counter (fx.js) */
+.cnt-run{position:relative;color:transparent!important;counter-reset:cn var(--cn);transition:--cn 1.4s cubic-bezier(.22,1,.36,1)}
+.cnt-run::after{content:counter(cn);content:counter(cn) / "";position:absolute;left:0;top:0;color:var(--cnc,currentColor)}
+/* model numbers do not break at their own hyphens (build.py wraps them); a big heading on a phone still may */
+.mdl{white-space:nowrap}
+@media (max-width:600px){h1 .mdl,h2 .mdl,.display .mdl{white-space:normal}}
+/* fewer one-word last lines (progressive: ignored where unsupported) */
+p,li,dd,figcaption,.note{text-wrap:pretty}
+h2,h3,h4{text-wrap:balance}
+/* gallery: the stack counter sits under the Illustration tag, not on top of it */
+.swap-n{top:40px}
+/* dark sections: second line of the two-tone headings, 4.3:1 -> about 5.9:1 (light sections: 5.1-5.9:1) */
+.sec.dark .dim{color:#848f9a}
+/* company block: the three card titles start at the same height */
+.why9i .wcard:not(.wphoto){justify-content:flex-start;padding-top:40px}
+/* /products/ card facts: the envelope column gets the room it needs */
+.prc-kv{grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1.5fr)}
+/* product hero: the long envelope figure is set smaller so it stays on one line */
+.pd-kpis b.kl{font-size:clamp(18px,1.6vw,24px)}
+/* contact hero figures: units smaller, labels on one line across the three columns */
+.rq-stats dt small{font-size:.58em;letter-spacing:0}
+.rq-kf{grid-template-rows:auto auto}.rq-kf>div{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:0}.rq-kf dt{align-self:end}
+/* product pages, "The chain, in order": one row per stage on desktop (five 130 px columns were cramped) */
+@media (min-width:861px){
+.pd-chain{grid-template-columns:1fr}
+.pd-chain li{position:relative;min-height:3.2em;padding:14px 0 14px 190px!important;border-top:1px solid var(--line)}
+.pd-chain li:first-child{border-top:2px solid var(--ink)}.pd-chain li.on{border-top:2px solid var(--red)}
+.pd-chain li b{position:absolute;left:0;top:14px;width:170px;margin:0}
+}
+/* gallery card numbers sat straight on bright photos (down to 1.5:1): same dark chip as the Illustration tag */
+.agc-idx{top:12px;left:12px;padding:5px 7px 4px;background:rgba(10,13,16,.72);color:#fff;text-shadow:none;letter-spacing:.14em}
+@media (max-width:600px){.tbl-wrap .mdl{white-space:normal}}
