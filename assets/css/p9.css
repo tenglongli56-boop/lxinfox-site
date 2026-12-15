@@ -521,3 +521,41 @@ html.tc-paused .tc-loop-fb,html.tc-paused .tc-stf svg .r{animation:none}
 .case-h{font-size:clamp(22px,2.2vw,28px)}
 /* pinned gallery: its .wrap sits in a column flexbox, so it shrank and centred once the grid widened */
 .appgal-pin>.wrap{width:100%}
+
+/* ---------- phase 9h (2026-12-14) ---------- */
+/* open standards: the whole 16:9 field frame at every width, so neither laptop is cut at the sides. Where the copy is taller than the
+   frame (about 1100-1230 px wide) the spare height shows a blurred, darkened copy of the same frame instead of cropping it.
+   Tag moved to the top-left, onto the grass, off the terminal and the laptops. */
+.os-img{min-height:0;aspect-ratio:16/9;align-self:stretch;overflow:hidden;background:#0b0e12 url(/assets/img/web/field-tx2504-800.webp) 50% 50%/cover no-repeat}
+.os-img::before{content:"";position:absolute;inset:0;-webkit-backdrop-filter:blur(26px) brightness(.45);backdrop-filter:blur(26px) brightness(.45)}
+.os-img img{object-fit:contain;object-position:50% 50%}
+.os-tag{top:18px;bottom:auto}
+.os-copy{padding:clamp(28px,3.4vw,84px) clamp(28px,6vw,90px)}
+@media (max-width:900px){.os-img{min-height:0;aspect-ratio:16/9}.os-copy{padding:32px 20px 40px}.os-tag{left:12px;top:12px;font-size:9.5px;letter-spacing:.06em;padding:6px 8px}}
+/* case cards: tag top-left, off the subject; the 16-element plate (a 4:3 photo) kept whole in the 16:10 frame; link text readable */
+.case-tag{top:12px;bottom:auto}
+.case-img img[src*="arr-tx2512"]{object-position:50% 68%}
+.case-t i{font-size:11.5px;letter-spacing:.08em;color:var(--ink2)}
+/* product spec table: the global 240 px row-header width left Item half empty and squeezed Basis into 3-6 lines */
+table.t.spec3 thead th:first-child,table.t.spec3 tbody tr:not(.pd-grp)>th{width:24%}
+table.t.spec3 thead th:last-child,table.t.spec3 tbody tr:not(.pd-grp)>td:last-child{width:27%}
+/* phones: one stacked block per row (item, value, basis) instead of three 100 px columns; range table as small cards, no side scroll */
+@media (max-width:600px){
+  table.t.spec3,table.t.spec3 tbody,table.t.spec3 tr,table.t.spec3 tr>*{display:block;width:auto}
+  table.t.spec3 tbody tr:not(.pd-grp)>th,table.t.spec3 tbody tr:not(.pd-grp)>td:last-child{width:auto}
+  table.t.spec3 thead{display:none}
+  table.t.spec3 tr:not(.pd-grp){padding:12px 16px 13px;border-bottom:1px solid var(--line)}
+  table.t.spec3 tr:not(.pd-grp)>*{border:0;padding:0}
+  table.t.spec3 tbody tr:not(.pd-grp)>th{font-size:13px;font-weight:600;color:var(--ink2);margin-bottom:3px}
+  table.t.spec3 tr:not(.pd-grp)>td:last-child{margin-top:4px;font-size:12.5px}
+  table.t.spec3 tr.pd-grp th{padding:9px 16px;border-bottom:1px solid var(--line)}
+  table.t.spec3 tr:last-child{border-bottom:0}
+  table.t.rng-cards,table.t.rng-cards tbody{display:block}
+  table.t.rng-cards thead{display:none}
+  table.t.rng-cards tr{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:8px 16px;padding:12px 16px 14px;border-bottom:1px solid var(--line)}
+  table.t.rng-cards tr:last-child{border-bottom:0}
+  table.t.rng-cards td{display:block;border:0;padding:0}
+  table.t.rng-cards td:first-child{grid-column:1/-1}
+  table.t.rng-cards td[data-l]::before{content:attr(data-l);display:block;font:500 10px/1.7 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  table.t.rng-cards tr.here{background:#fff3f2}
+}
