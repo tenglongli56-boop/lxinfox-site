@@ -569,3 +569,112 @@ table.t.spec3 thead th:last-child,table.t.spec3 tbody tr:not(.pd-grp)>td:last-ch
 }
 /* case study, FAQ and guide pages: breadcrumb and eyebrow sat 2 px apart */
 .gd-hero .crumbs{margin-bottom:18px}
+
+/* ================= phase 9i (2026-12-14) ================= */
+/* ---------- home: company + why, one dark block ---------- */
+.why9i{padding:clamp(56px,7vw,100px) 0}
+.why-head{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end}
+.why-head .why-h{max-width:780px;margin:0}
+.why-intro{font-size:17px;line-height:1.6;color:var(--on-dark);margin:0}
+.why9i .why-grid{margin:clamp(32px,4vw,52px) 0}
+.why9i .why-r .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.why9i .btn.ghost{color:#fff;border-color:#4a5562}.why9i .btn.ghost:hover{background:#fff;color:var(--ink)}
+.why9i .why-cards{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:56px}
+.wphoto{margin:0;padding:0!important;overflow:hidden}
+.wphoto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.wphoto .ci-chip{left:12px;top:12px;z-index:1}
+.wphoto figcaption{position:relative;z-index:1;margin:0;padding:48px 14px 12px;font-size:15px;line-height:1.4;color:#fff;background:linear-gradient(to top,rgba(6,9,13,.94) 30%,rgba(6,9,13,0))}
+.why9i .why-line{margin-bottom:28px}
+@media (max-width:1100px){.why9i .why-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.why-head{grid-template-columns:1fr}}
+@media (max-width:560px){.why9i .why-cards{grid-template-columns:1fr}.wphoto{min-height:250px}}
+
+/* ---------- home: application gallery as a plain swipe strip ---------- */
+.appgal.is-strip .appgal-pin{padding:clamp(44px,5vw,72px) 0}
+.appgal .agc{--h:clamp(280px,21vw,380px)}
+.appgal .agc.agc-w{width:calc(var(--h) * 1.45)}
+.agc-w img{object-position:50% 45%}
+.agc-ill.real{background:#fff;color:var(--ink)}
+.appgal-view{scroll-padding-inline:max(var(--pad),calc((100vw - var(--max)) / 2 + var(--pad)));scrollbar-width:none;outline:0}
+.appgal-view::-webkit-scrollbar{display:none}
+.appgal.is-strip .appgal-bar{display:flex;color:var(--muted)}
+.appgal-nav{display:flex;gap:8px}
+.ag-btn{all:unset;cursor:pointer;display:grid;place-items:center;width:44px;height:44px;box-sizing:border-box;border:1px solid var(--ink);border-radius:50%;font:500 18px/1 var(--body);color:var(--ink);transition:background .2s,color .2s,opacity .2s}
+.ag-btn:hover:not(:disabled){background:var(--ink);color:#fff}.ag-btn:disabled{opacity:.28;cursor:default}
+.ag-btn:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+@media (max-width:900px){.appgal .agc{--h:clamp(260px,70vw,360px)}}
+
+/* ---------- home: the two threats open the technology block ---------- */
+.threats9{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,3vw,44px);margin:clamp(30px,3.5vw,44px) 0 0}
+.th9-img{position:relative;aspect-ratio:16/7;overflow:hidden;background:#05070d;margin-bottom:18px}
+.th9-img img{width:100%;height:100%;object-fit:cover}.th9:first-child .th9-img img{object-position:50% 30%}
+.th9-k{position:absolute;left:0;bottom:0;background:var(--ink);color:#fff;font:500 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:11px 14px}
+.th9-src{position:absolute;right:0;bottom:0;background:rgba(10,13,16,.85);color:#dfe4e9;font:500 11.5px/1 var(--mono);font-style:normal;letter-spacing:.08em;text-transform:uppercase;padding:11px 12px}
+.th9 p{font-size:15px;margin:0 0 10px}
+.sec.dark .th9-a{border-left:2px solid var(--red);padding-left:14px;color:#fff}
+.tech9i .tech9{margin:clamp(44px,5vw,64px) 0 0;border-top:1px solid #1d252d;padding-top:clamp(36px,4vw,52px)}
+.tech9-h{font-size:clamp(22px,2.2vw,30px);line-height:1.15;color:#fff;margin:0 0 14px}
+.tech9i .steps4{margin-top:clamp(40px,4.5vw,64px)}
+@media (max-width:760px){.threats9{grid-template-columns:1fr}.th9-img{aspect-ratio:16/8}.th9-src{top:0;bottom:auto}}
+@media (max-width:560px){.why9i .wcard:not(.wphoto){min-height:0;padding-top:42px}}
+
+/* ---------- type size and contrast, whole site ----------
+   sans: body, list and caption text >= 15 px, secondary >= 14 px, top navigation 13 px. mono labels >= 11.5 px, spec names >= 11 px.
+   Every text under 18 px at >= 4.5:1: --muted slightly darker (was 4.5:1 on the cool grey); small red text uses --red-d on light
+   backgrounds and --red-l on dark ones (the brand red is 3.8:1 on #0d1116). Buttons and red fills keep the brand red. */
+:root{--muted:#55606c;--blue:#115f99;--red-l:#EF5350;--tr:var(--red-d)}
+.hdr,.mega,.why9,.sec.dark,.openstd,.flag9,.pd-bar,.pd-card,.pd-close,.co-stats9,.co-fig,.co-low,.co-contact,.tc-dossier,.tc-verify,.rq-build,.pr-foot,.pd-af,.beam,.ftr,.fbar,.hero,.ann,.agc,.arrfig,.pd-read{--tr:var(--red-l)}
+.eyebrow,.steps4 b,.nlist li::before,.mt-list a span,.ap-kicker,.rf-go,.co-btn,.flag-copy .red,.psteps b,.pdeliv i,.arr-n,.case:hover b,.pr-index-h span,.pr-cmp,.pd-lead b,
+.pd-toc .pd-toc-all,.pd-num,.pd-app-b small,.pd-chain li b::before,.pd-doc span,.pd-doc:hover b,.pd-read a i,.pd-card-wa,.pd-3 b,.sys4 span,.tc-gc span,.tc-ind b,.tc-steps li::before,
+.tc-six li span,.tc-fam>span,.gd-sel span,.red,.co-fig i,.co-k b,.co-stats9 span,.co-ln i,.co-inh b,.co-v3 small,.rq-fh span,.rq-ch span,.rq-steps small,.pd-vmore small,.pd-vk,
+.appgal-count em,.flinks a:hover{color:var(--tr)}
+.nv.open .nv-t,.nv-t[aria-current=page],.mt-all,.ap-all{color:var(--tr)!important}
+.mq-label,.realhd{color:var(--muted)}
+.stage .sdim{color:var(--muted)}.flag9 .stage .sdim,.p9img .stage .sdim,.prc-media .stage .sdim{color:#9aa5b1}
+.ftr-scene span{color:#8f9aa6;font-size:11.5px}.tc-no small{color:#7d8894}
+.p9card dt{color:var(--muted)}.asm figcaption{font-size:15px;color:var(--muted)}.why9 .asm figcaption,.sec.dark .asm figcaption{color:#9aa6b2}
+.sec.dark .crumbs,.sec.dark .crumbs a{color:#9aa6b2}.ctablock .eyebrow{color:#fff}.tc-body figure:not(.fig)>figcaption{color:#9aa6b2}
+.why9 .eyebrow-l,.rq-build .eyebrow-l,.tc-dossier .eyebrow-l,.co-contact .eyebrow-l,.co-low .eyebrow-l,.pr-foot .eyebrow-l{color:#8f9aa6}
+.rq-stats dd{font-size:11.5px}.rq-build .rq-stats dd{color:#8f9aa6}.co-fig figcaption .mono{color:#8f9aa6}
+.flag-copy .btn{font-size:15px}.pd-bar .mono{font-size:1em}table.t small{font-size:14px}
+/* navigation and mega menus */
+.nv-t{font-size:13px}.pills a{font-size:13px}
+.pm-col h4,.rf-col h4,.pm-count,.pm-model small,.pm-link,.pm-foot,.mt-kicker,.mt-all,.mt-list a span,.ap-all,.ap-kicker,.ap-start small,.rf-eyebrow,.rf-go,.co-btn{font-size:11.5px}
+.pm-specs dt{font-size:11px}
+.pm-meta,.ap-sub,.ap-more,.ap-start i,.rf-row small{font-size:14px}
+.mt-note,.ap-copy li,.rf-feature-body>span:not(.rf-eyebrow):not(.rf-go),.co-about p,.co-card p{font-size:15px}
+.intro__sub{font-size:clamp(11.5px,1.2vw,13px)}
+.ann{font-size:14px}.ann-tag{font-size:11.5px}
+.fbar{font-size:11.5px}.ftr .legal{font-size:14px}
+/* shared */
+.note,figcaption,.headaside{font-size:15px}
+.tag,.kv span,.ill,.asm-idx,.hero-spec span,.hero-scroll,.mq-label,.stage .sdim,.eyebrow-l,.case-tag,.ci-chip{font-size:11.5px}
+.facts span,.ccard .fam{font-size:14px}.atile p{font-size:15px}
+/* home */
+.why-l p,.why-r p,.why-line p,.wcard p,.os-copy p,.flag-copy p,.psteps p,.pdeliv p,.tech9 p,.ci-fig figcaption{font-size:15px}
+.wcard h4{font-size:15px}.wcard b,.why-for{font-size:12px}
+.agc-idx,.agc-ill,.agc-cap i,.appgal-bar,.swap-n,.os-tag,.flag-lab,.p9lab,.p9model,.p9bands,.p9go,.flinks,.psteps b,.pdeliv span,.pdeliv i,.bandtags span,.arr-tag,.arr-n{font-size:11.5px}
+.flag-copy dt,.p9card dt{font-size:11px}
+.agc-cap em{font-size:15px}
+@media (max-width:900px){.agc-cap em{font-size:14px}.os-tag{font-size:11.5px}}
+/* product range + product pages */
+.pr-index-h,.prc-lab,.prc-el{font-size:11.5px}.pr-index dd{font-size:14px}.pr-index dd small{font-size:14px}
+.prc-kv dt,.prc-line span{font-size:11px}.prc-d{font-size:15px}.prc-line{font-size:14px}
+.pd-dim,.pd-vbtn button,.pd-toc p,.pd-toc .pd-toc-all,.pd-num,.pd-app-b small,.pd-app-b i,.pd-chain li b::before,.pd-spec tr.pd-grp th,.pd-doc small,.pd-doc span,.pd-card-lt,.pd-card-wa,
+.pd-inst,.pd-vmore small,.pd-vk{font-size:11.5px}
+.pd-kpis span,.here-tag,.pd-card-k small,.pd-card dt{font-size:11px}
+.pd-kpis small,.pd-toc,.pd-code span,.pd-spec td:last-child,.pd-card-n,.pd-card dl,.pd-vmore i,.cs-kpis span{font-size:14px}
+.pd-app-b,.pd-af figcaption,.pd-chain li,.pd-doc b,.pd-3 small,.pd-vfig figcaption,.pd-inside figcaption,.inst-g figcaption,.cs-tracks figcaption{font-size:15px}
+@media (max-width:600px){table.t.spec3 tbody tr:not(.pd-grp)>th,table.t.spec3 tr:not(.pd-grp)>td:last-child{font-size:14px}table.t.rng-cards td[data-l]::before{font-size:11px}}
+/* technology + guides */
+.sys4 span,.tc-gc span,.tc-gc i,.tc-pause,.tc-ind,.tc-cap small,.tc-flow small,.tc-loop>span small,.tc-stf small,.tc-six li span,.tc-six li small,.tc-fam>span,.gd-sel span,.beam-top,
+.beam-mode button,.beam-st button,.beam-st,.tc-loop-fb{font-size:11.5px}
+.tc-fam dt{font-size:11px}.tc-fam dl div{font-size:14px}
+.sys4 small,.tc-gc p,.tc-3 p,.tc-4 p,.tc-2 p,.tc-stf p,.tc-six li p,.tc-fam p,.tc-v3 span,.gd-sel p,.beam figcaption{font-size:15px}
+/* about + contact */
+.co-fig figcaption{font-size:15px}.co-fig figcaption .mono,.co-fig i,.co-k,.co-stats9 span,.co-ln,.co-layers small,.co-inh b,.co-v3 small,.rq-fh span,.rq-ch span,.rq-who small,.rq-steps small{font-size:11.5px}
+.co-facts dt,.co-addr dt{font-size:11px}.co-fig i{color:#F36C6A}.tc-ind{color:#8f9aa6}
+.co-20 small,.co-stats9 small,.co-layers p,.co-tl p,.co-v3 p,.rq-steps span{font-size:15px}.co-rt td:nth-child(4),.rq-row label{font-size:14px}
+
+/* ---------- home: Built by INFOX sits closer to Latest ---------- */
+.sec.built9{padding-bottom:clamp(40px,4.5vw,60px)}

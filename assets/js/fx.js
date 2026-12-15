@@ -109,27 +109,34 @@
     }
   }
 
-  /* ---- applications: vertical scroll moves the card strip sideways (desktop) ---- */
+  /* ---- applications: a plain swipe strip (phase 9i). Arrows page through it; counter and progress follow the strip's own scroll. ---- */
   var gal = document.querySelector(".appgal");
   if (gal) {
-    var track = gal.querySelector(".appgal-track"), prog = gal.querySelector(".appgal-prog span"), cur = gal.querySelector(".appgal-cur");
-    var cards = track.children.length, pin = gal.querySelector(".appgal-pin");
+    var view = gal.querySelector(".appgal-view"), track = gal.querySelector(".appgal-track"), prog = gal.querySelector(".appgal-prog span"), cur = gal.querySelector(".appgal-cur");
+    var cards = [].slice.call(track.children), btns = [].slice.call(gal.querySelectorAll("[data-ag]")), gq = 0;
     var pad = function (n) { return n < 10 ? "0" + n : "" + n; };
-    if (reduce || !wide) gal.classList.add("is-strip");
-    else {
-      var dist = 0, gq = 0;
-      var layout = function () { dist = Math.max(0, track.scrollWidth - pin.clientWidth); gal.style.height = (pin.offsetHeight + dist) + "px"; move(); };
-      var move = function () {
-        gq = 0;
-        var top = gal.getBoundingClientRect().top - (parseFloat(getComputedStyle(pin).top) || 0);
-        var p = dist ? Math.min(1, Math.max(0, -top / dist)) : 0;
-        track.style.transform = "translate3d(" + (-p * dist) + "px,0,0)";
-        if (prog) prog.style.transform = "scaleX(" + p + ")";
-        if (cur) cur.textContent = pad(Math.min(cards, Math.round(p * (cards - 1)) + 1));
-      };
-      addEventListener("scroll", function () { if (!gq) gq = requestAnimationFrame(move); }, {passive: true});
-      addEventListener("resize", layout); addEventListener("load", layout); layout();
-    }
+    gal.classList.add("is-strip");
+    var upd = function () {
+      gq = 0;
+      var max = view.scrollWidth - view.clientWidth, x = view.scrollLeft, p = max > 0 ? Math.min(1, x / max) : 1;
+      if (prog) prog.style.transform = "scaleX(" + Math.max(.04, p) + ")";
+      var v0 = view.getBoundingClientRect().left + (parseFloat(getComputedStyle(view).scrollPaddingLeft) || 0), i = 0;
+      cards.forEach(function (c, k) { if (c.getBoundingClientRect().left <= v0 + 8) i = k; });
+      if (p > .995) i = cards.length - 1;
+      if (cur) cur.textContent = pad(i + 1);
+      btns.forEach(function (bt) { bt.disabled = +bt.getAttribute("data-ag") < 0 ? x < 4 : x > max - 4; });
+    };
+    btns.forEach(function (bt) {
+      bt.addEventListener("click", function () {   // jump to a card, about half the visible cards per click (cards differ in width)
+        var dir = +bt.getAttribute("data-ag"), v0 = view.getBoundingClientRect().left + (parseFloat(getComputedStyle(view).scrollPaddingLeft) || 0), i = 0;
+        cards.forEach(function (c, k) { if (c.getBoundingClientRect().left <= v0 + 8) i = k; });
+        var n = Math.max(1, Math.floor(view.clientWidth / cards[0].getBoundingClientRect().width / 2));
+        var t = Math.max(0, Math.min(cards.length - 1, i + dir * n));
+        view.scrollBy({left: cards[t].getBoundingClientRect().left - v0, behavior: reduce ? "auto" : "smooth"});
+      });
+    });
+    view.addEventListener("scroll", function () { if (!gq) gq = requestAnimationFrame(upd); }, {passive: true});
+    addEventListener("resize", upd); addEventListener("load", upd); upd();
   }
 
   /* ---- footer: interactive CRPA test cell (desktop, WebGL, loaded near the footer) ---- */
