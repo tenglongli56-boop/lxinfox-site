@@ -750,3 +750,15 @@ span.nw,span.mdl{all:unset!important;white-space:nowrap!important}
 table.t.js-v thead th{white-space:normal;width:50%}
 /* /technology/ chapter figures: two side-by-side columns only from 961 px; below that figure and table each take the full width */
 @media (max-width:960px){.tc-body .g2{grid-template-columns:minmax(0,1fr)}}
+
+/* ===== phase 9n (2026-12-15): review of 9m ===== */
+/* product pages: the fixed model bar (54 px, z 60) covered all but 10 px of the sticky header, cutting the logo and the Shop / Quote
+   buttons in half. While the bar shows, the header now slides away instead (not while the phone menu is open) */
+html.pdb .hdr{transition:transform .25s}
+html.pdb-on .hdr:not(:has(.nav.open)){transform:translateY(-100%)}
+/* footer: the 5th column holds the interactive 3D test cell, which loads only with a wide screen, a mouse, WebGL and motion allowed
+   (fx.js then adds .scene-ok). Without it the column was an empty strip with a divider; now the four text columns take the width */
+.ftr:not(.scene-ok) .ftr-scene{display:none}
+@media (min-width:1101px){.ftr:not(.scene-ok) .cols{grid-template-columns:1.2fr 1.3fr .9fr 1.1fr}}
+/* /technology/ family cards: label above value ("J/S, 1 jammer" broke in its 96 px column; model names wrapped at the slash) */
+.tc-fam dl div{grid-template-columns:minmax(0,1fr);gap:2px}

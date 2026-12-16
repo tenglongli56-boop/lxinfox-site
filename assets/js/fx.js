@@ -147,6 +147,7 @@
   /* ---- footer: interactive CRPA test cell (desktop, WebGL, loaded near the footer) ---- */
   var scene = document.querySelector("[data-scene]");
   if (scene && wide && fine && !reduce && "IntersectionObserver" in window && webgl()) {
+    if (scene.closest(".ftr")) scene.closest(".ftr").classList.add("scene-ok");   // 9n: the footer keeps its 5th column only when the scene will load
     var fio = new IntersectionObserver(function (es) {
       if (!es[0].isIntersecting) return;
       fio.disconnect();

@@ -99,6 +99,19 @@
       });
     });
   }
+  /* 9n: the menu pictures are lazy images, so on a slow line the first menu opened showed empty thumbnail boxes for a moment (Gemini).
+     On desktop they start loading when the pointer first reaches the header or a menu gets focus, or once the page is idle after load. */
+  var warmed = false;
+  var warm = function () {
+    if (warmed) return; warmed = true;
+    document.querySelectorAll(".mega img[loading=lazy]").forEach(function (i) { i.loading = "eager"; });
+    if (pmd) { try { var pd = JSON.parse(pmd.textContent); Object.keys(pd).forEach(function (k) { if (pd[k].img) (new Image()).src = pd[k].img; }); } catch (e) {} }
+  };
+  if (hdr && fine.matches && innerWidth >= 961) {
+    hdr.addEventListener("pointerenter", warm); hdr.addEventListener("focusin", warm);
+    var idle = function () { setTimeout(function () { (window.requestIdleCallback || setTimeout)(warm); }, 2500); };
+    if (document.readyState === "complete") idle(); else addEventListener("load", idle);
+  }
   document.querySelectorAll(".ap-tab").forEach(function (t) {
     var go = function () {
       var k = t.getAttribute("data-ap");
@@ -222,8 +235,8 @@
   }
   var bar = document.getElementById("pdbar"), hero = document.querySelector(".pd-hero");
   if (bar && hero) {
-    bar.hidden = false;
-    var onS = function () { bar.classList.toggle("show", hero.getBoundingClientRect().bottom < 0); };
+    bar.hidden = false; document.documentElement.classList.add("pdb");   // 9n: while the bar shows, the header slides away (p9.css)
+    var onS = function () { var on = hero.getBoundingClientRect().bottom < 0; bar.classList.toggle("show", on); document.documentElement.classList.toggle("pdb-on", on); };
     addEventListener("scroll", onS, { passive: true }); onS();
   }
   var chain = document.querySelector(".pd-chain");
