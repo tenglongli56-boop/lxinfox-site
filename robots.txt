@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
 Sitemap: https://lxinfox.com/sitemap.xml
+Sitemap: https://lxinfox.com/sitemap-video.xml

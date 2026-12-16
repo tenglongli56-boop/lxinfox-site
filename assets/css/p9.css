@@ -762,3 +762,35 @@ html.pdb-on .hdr:not(:has(.nav.open)){transform:translateY(-100%)}
 @media (min-width:1101px){.ftr:not(.scene-ok) .cols{grid-template-columns:1.2fr 1.3fr .9fr 1.1fr}}
 /* /technology/ family cards: label above value ("J/S, 1 jammer" broke in its 96 px column; model names wrapped at the slash) */
 .tc-fam dl div{grid-template-columns:minmax(0,1fr);gap:2px}
+/* ===== phase 9o (2026-12-16): review of 9n ===== */
+/* spec strips: "J/S, 1 jammer" never breaks. Home product cards keep three columns while the card is wide enough (the widest
+   strip needs 241 px in 9o: measured), below that,
+   and on /products/ at every width, one row per item: label left, value right, columns lined up with subgrid */
+.p9card dt,.prc-kv dt{white-space:nowrap}
+.p9card dt{letter-spacing:.06em}
+.p9body{container-type:inline-size}
+.p9card dl{grid-template-columns:repeat(3,auto);justify-content:space-between;column-gap:8px}
+@container (max-width:245px){.p9card dl{grid-template-columns:max-content minmax(0,1fr);justify-content:stretch;row-gap:4px;column-gap:12px}
+ .p9card dl>div{display:grid;grid-column:1/-1;grid-template-columns:subgrid;align-items:baseline}}
+.prc-kv{grid-template-columns:max-content minmax(0,1fr);column-gap:16px}
+.prc-kv div,.prc-kv div+div{display:grid;grid-column:1/-1;grid-template-columns:subgrid;align-items:baseline;padding:8px 0;border-left:0}
+.prc-kv div+div{border-top:1px solid var(--line)}
+.prc-kv dd{margin:0}
+/* home Sense / Null / Verify figures: labels on the dark ground were 4.4:1 and, dimmed, 2.3:1. Both now >= 4.5:1; the dim ones stay dimmer */
+.step__demo .lbl{fill:rgba(255,255,255,.62)}.step__demo .lbl--dim{fill:rgba(255,255,255,.48)}
+.steps4 li:not(:last-child) h3::after{color:#6b7682}
+/* product page view switch: a button label never breaks; the row of buttons may wrap. It used to get only half the image width (left:50%) */
+.pd-vbtn{left:14px;right:14px;width:fit-content;max-width:calc(100% - 28px);margin:0 auto;transform:none;flex-wrap:wrap;justify-content:center;border-radius:20px}
+.pd-vbtn button{white-space:nowrap}
+@media (max-width:480px){.pd-vbtn button{padding:8px 10px;letter-spacing:.05em}}
+/* /technology/ family cards: title, text, the three spec rows and the link share row heights across the cards (subgrid), so the dividers line up */
+.tc-fam{display:grid;grid-row:span 6;grid-template-rows:subgrid;row-gap:8px}
+.tc-fam dl{grid-row:span 3;display:grid;grid-template-rows:subgrid;row-gap:0;margin:6px 0}
+.tc-fam>span{align-self:end}
+.tc-fam dl div{align-content:start}
+/* insight video posts are watch pages: the video right under the title, whole on the first screen (1280 x 800 incl. the event bar) */
+.sec.ins-watch{padding-top:clamp(24px,3vw,40px)}
+.ins-watch .eyebrow{margin-bottom:8px}
+.ins-watch h1{font-size:clamp(26px,2.6vw,38px);margin-bottom:0}
+.ins-watch .watch{margin:clamp(14px,1.6vw,20px) 0 clamp(18px,2vw,24px)}
+.ins-watch .wvid{display:block;width:auto;height:auto;max-width:100%;max-height:calc(100svh - 330px);min-height:180px;background:#000;border:1px solid #1d252d}
