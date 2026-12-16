@@ -340,9 +340,10 @@
   f.addEventListener("submit", function (e) {
     e.preventDefault();
     var em = f.elements.cemail, tm = f.elements.ctime;
-    if (!em.value || !em.checkValidity()) { em.focus(); em.setAttribute("aria-invalid", "true"); return; }
+    // 9p: email optional (the request comes from the visitor's own WhatsApp); only a mistyped address is flagged
+    if (em.value && !em.checkValidity()) { em.focus(); em.setAttribute("aria-invalid", "true"); return; }
     em.removeAttribute("aria-invalid");
-    var txt = "Hello INFOX, please call me to discuss a project. Email: " + em.value + (tm.value ? ". Preferred time: " + tm.value : "") + ".";
+    var txt = "Hello INFOX, please call me to discuss a project." + (em.value ? " Email: " + em.value + "." : "") + (tm.value ? " Preferred time: " + tm.value + "." : "");
     window.open("https://wa.me/" + f.dataset.wa + "?text=" + encodeURIComponent(txt), "_blank", "noopener");
   });
 })();

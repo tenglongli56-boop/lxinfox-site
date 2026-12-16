@@ -59,9 +59,11 @@
       var body = rows.map(function (r) { return r[0] + ": " + v(r[1]); }).join("\n") + "\nTerminal: " + model + "\n\n" + v("message") + "\n\n(sent from lxinfox.com)";
       if (!key) { fallback(model, body); return; }
       btn.disabled = true; btn.textContent = "Sending…";
-      var data = {access_key: key, subject: "lxinfox.com request – " + model + " – " + v("company"), from_name: "lxinfox.com", replyto: v("email")};
+      // 9p: only the email is required (Owner: no hurdles for any interested visitor); the subject names whoever is known
+      var who = v("company") || v("name") || v("email");
+      var data = {access_key: key, subject: "lxinfox.com request – " + model + " – " + who, from_name: "lxinfox.com", replyto: v("email")};
       rows.forEach(function (r) { if (r[1] !== "name" && r[1] !== "email") data[r[0]] = v(r[1]); });
-      data["Terminal of interest"] = model; data["What must the system do"] = v("message"); data["Consent to be contacted"] = "yes"; data["Page"] = location.href;
+      data["Terminal of interest"] = model; data["What must the system do"] = v("message"); data["Page"] = location.href;
       data.email = v("email"); data.name = v("name");
       fetch("https://api.web3forms.com/submit", {method: "POST", headers: {"Content-Type": "application/json", "Accept": "application/json"},
         body: JSON.stringify(data)})
