@@ -798,3 +798,4 @@ html.pdb-on .hdr:not(:has(.nav.open)){transform:translateY(-100%)}
 .ins-watch .wvid{display:block;width:auto;height:auto;max-width:100%;max-height:calc(100svh - 330px);min-height:180px;background:#000;border:1px solid #1d252d}
 
 /* 9q: fallback fonts + LinkedIn contact */
+/* 9q-2: caps fallback for hero title */

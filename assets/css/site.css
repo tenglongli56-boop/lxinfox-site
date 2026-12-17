@@ -9,12 +9,15 @@
 
 /* 9q: metric-matched fallbacks, so text keeps its line breaks when the web font swaps in (home CLS) */
 @font-face{font-family:"Plex Fallback";src:local("Arial"),local("ArialMT"),local("Roboto"),local("Roboto-Regular");size-adjust:100.6%;ascent-override:101.8%;descent-override:27.3%;line-gap-override:0%}
-@font-face{font-family:"Grotesk Fallback";font-weight:500 700;src:local("Arial Bold"),local("Arial-BoldMT"),local("Roboto Bold"),local("Roboto-Bold");size-adjust:100.6%;ascent-override:97.8%;descent-override:29%;line-gap-override:0%}
+@font-face{font-family:"Grotesk Fallback R";font-weight:500 700;src:local("Roboto Bold"),local("Roboto-Bold");size-adjust:106.8%;ascent-override:92.1%;descent-override:27.3%;line-gap-override:0%}
+@font-face{font-family:"Grotesk Fallback";font-weight:500 700;src:local("Arial Bold"),local("Arial-BoldMT");size-adjust:100.6%;ascent-override:97.8%;descent-override:29%;line-gap-override:0%}
+@font-face{font-family:"Grotesk Caps R";font-weight:500 700;src:local("Roboto Bold"),local("Roboto-Bold");size-adjust:98%;ascent-override:100.4%;descent-override:29.8%;line-gap-override:0%}
+@font-face{font-family:"Grotesk Caps A";font-weight:500 700;src:local("Arial Bold"),local("Arial-BoldMT");size-adjust:91.4%;ascent-override:107.6%;descent-override:31.9%;line-gap-override:0%}
 
 :root{
   --ink:#0A0D10;--ink2:#323B45;--paper:#F3F5F7;--white:#fff;--cool:#E1E6EB;--line:rgba(10,13,16,.14);
   --red:#D42F30;--red-d:#B3262A;--blue:#146CAD;--wa:#25D366;--wa-ink:#06281a;--muted:#5d6874;--on-dark:#CAD1D9;
-  --disp:"Space Grotesk","Grotesk Fallback","Helvetica Neue",Arial,sans-serif;
+  --disp:"Space Grotesk","Grotesk Fallback R","Grotesk Fallback","Helvetica Neue",Arial,sans-serif;
   --body:"IBM Plex Sans","Plex Fallback","Helvetica Neue",Arial,sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
   --max:1200px;--pad:clamp(20px,4vw,48px);--cut:10px;
@@ -231,7 +234,7 @@ h2.xl{font-size:clamp(32px,4.3vw,56px);line-height:1.04;letter-spacing:-.025em;m
 .hero::after{content:"";position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(90deg,rgba(5,8,11,.94) 0%,rgba(5,8,11,.72) 36%,rgba(5,8,11,.12) 68%,rgba(5,8,11,0) 100%),linear-gradient(0deg,rgba(5,8,11,.9) 0%,rgba(5,8,11,0) 28%)}
 .hero-in{position:relative;z-index:1;padding-top:88px;padding-bottom:104px;width:100%}
-.hero .display{font-size:clamp(42px,6.4vw,86px);line-height:.96;text-transform:uppercase;letter-spacing:-.028em;max-width:10.5em;margin-bottom:.38em}
+.hero .display{font-family:"Space Grotesk","Grotesk Caps R","Grotesk Caps A",Arial,sans-serif;font-size:clamp(42px,6.4vw,86px);line-height:.96;text-transform:uppercase;letter-spacing:-.028em;max-width:10.5em;margin-bottom:.38em}
 .hero .display em{font-style:normal;color:var(--red)}
 .hero .eyebrow{color:#ff6b6c}
 .hero .lead{color:#c6ced6;max-width:590px}
