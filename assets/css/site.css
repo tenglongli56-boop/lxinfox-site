@@ -7,11 +7,15 @@
 @font-face{font-family:"IBM Plex Mono";font-weight:400;font-display:swap;src:url(../fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:"IBM Plex Mono";font-weight:500;font-display:swap;src:url(../fonts/ibm-plex-mono-latin-500-normal.woff2) format("woff2")}
 
+/* 9q: metric-matched fallbacks, so text keeps its line breaks when the web font swaps in (home CLS) */
+@font-face{font-family:"Plex Fallback";src:local("Arial"),local("ArialMT"),local("Roboto"),local("Roboto-Regular");size-adjust:100.6%;ascent-override:101.8%;descent-override:27.3%;line-gap-override:0%}
+@font-face{font-family:"Grotesk Fallback";font-weight:500 700;src:local("Arial Bold"),local("Arial-BoldMT"),local("Roboto Bold"),local("Roboto-Bold");size-adjust:100.6%;ascent-override:97.8%;descent-override:29%;line-gap-override:0%}
+
 :root{
   --ink:#0A0D10;--ink2:#323B45;--paper:#F3F5F7;--white:#fff;--cool:#E1E6EB;--line:rgba(10,13,16,.14);
   --red:#D42F30;--red-d:#B3262A;--blue:#146CAD;--wa:#25D366;--wa-ink:#06281a;--muted:#5d6874;--on-dark:#CAD1D9;
-  --disp:"Space Grotesk","Helvetica Neue",Arial,sans-serif;
-  --body:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif;
+  --disp:"Space Grotesk","Grotesk Fallback","Helvetica Neue",Arial,sans-serif;
+  --body:"IBM Plex Sans","Plex Fallback","Helvetica Neue",Arial,sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
   --max:1200px;--pad:clamp(20px,4vw,48px);--cut:10px;
 }

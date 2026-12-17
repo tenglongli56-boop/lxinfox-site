@@ -796,3 +796,5 @@ html.pdb-on .hdr:not(:has(.nav.open)){transform:translateY(-100%)}
 .ins-watch h1{font-size:clamp(26px,2.6vw,38px);margin-bottom:0}
 .ins-watch .watch{margin:clamp(14px,1.6vw,20px) 0 clamp(18px,2vw,24px)}
 .ins-watch .wvid{display:block;width:auto;height:auto;max-width:100%;max-height:calc(100svh - 330px);min-height:180px;background:#000;border:1px solid #1d252d}
+
+/* 9q: fallback fonts + LinkedIn contact */
