@@ -1,0 +1,119 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:04.667
+In 2023, flights over the
+Middle East logged about ninety-three
+
+2
+00:00:04.733 --> 00:00:09.000
+GPS signal-loss events per thousand —
+three times the world rate.
+
+3
+00:00:09.200 --> 00:00:12.833
+The signal leaves a satellite
+twenty thousand kilometres up —
+
+4
+00:00:12.900 --> 00:00:15.567
+and arrives weaker than
+the receiver's own noise.
+
+5
+00:00:17.200 --> 00:00:19.867
+A one-watt jammer four
+kilometres away arrives
+
+6
+00:00:19.933 --> 00:00:22.733
+with about a hundred
+thousand times more power.
+
+7
+00:00:24.600 --> 00:00:26.500
+So how do you hear a
+whisper under a shout?
+
+8
+00:00:28.900 --> 00:00:31.900
+Not one antenna — four,
+in sixty-five millimetres.
+
+9
+00:00:34.800 --> 00:00:37.367
+The jammer's wave doesn't
+reach them all at once.
+
+10
+00:00:37.633 --> 00:00:41.600
+Each antenna hears it a fraction
+of a cycle earlier — or later.
+
+11
+00:00:42.700 --> 00:00:44.667
+Follow each antenna through time:
+
+12
+00:00:44.833 --> 00:00:48.733
+the signal turns like a dial,
+and the angles encode a direction.
+
+13
+00:00:50.000 --> 00:00:52.400
+The receiver turns and
+scales the other three
+
+14
+00:00:52.467 --> 00:00:56.767
+into an exact opposite
+of the jammer at antenna
+one — and adds.
+
+15
+00:00:59.200 --> 00:01:00.433
+The jammer cancels.
+
+16
+00:01:00.600 --> 00:01:02.733
+It never needs to know
+where the jammer is.
+
+17
+00:01:03.400 --> 00:01:05.700
+A satellite arrives
+from another direction.
+
+18
+00:01:05.867 --> 00:01:07.767
+The same weights don't
+cancel it.
+
+19
+00:01:10.000 --> 00:01:13.400
+Each ray shows how strongly the
+array listens from that direction.
+
+20
+00:01:14.200 --> 00:01:18.567
+The jammer's wave is
+still there. The array
+listens far less in that
+direction.
+
+21
+00:01:21.400 --> 00:01:22.933
+In a field test with the
+jammer on,
+
+22
+00:01:23.000 --> 00:01:27.533
+the median satellite
+rose from about eight to
+thirty-four dB-Hz.
+
+23
+00:01:28.800 --> 00:01:32.033
+That gap is the null —
+a direction the array
+barely hears.
