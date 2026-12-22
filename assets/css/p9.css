@@ -819,3 +819,9 @@ html.pdb-on .hdr:not(:has(.nav.open)){transform:translateY(-100%)}
 
 /* 9v: pipe tables inside insight articles */
 .ins-body .prose .tbl-wrap{margin:18px 0 22px}.ins-body .prose table.t td,.ins-body .prose table.t th{vertical-align:top}
+
+/* 9z: compare-page filter chips */
+.cmp-f{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}
+.cmp-f span{font:500 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3,#5b6470);margin-right:4px}
+.cmp-f button{font:500 14px/1 inherit;padding:9px 14px;border:1px solid var(--line,#d5dae0);border-radius:999px;background:#fff;color:inherit;cursor:pointer;white-space:nowrap}
+.cmp-f button.on{background:#0b0d10;border-color:#0b0d10;color:#fff}

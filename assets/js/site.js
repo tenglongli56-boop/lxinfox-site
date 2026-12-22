@@ -152,3 +152,20 @@
   document.addEventListener("play", function (e) { var v = e.target; if (v && v.tagName === "VIDEO" && !v.muted) ev("video_play"); }, true);
   document.addEventListener("submit", function (e) { if (e.target && e.target.id === "callreq") ev("call_request"); }, true);
 })();
+
+/* 9z: /products/compare/ column filter (by element count or anti-spoofing); hides columns in both tables, data unchanged */
+(function () {
+  var bar = document.querySelector(".cmp-f");
+  if (!bar) return;
+  function keep(c, f) {
+    var e = +c.getAttribute("data-e"), a = c.getAttribute("data-a") === "1";
+    return f === "all" || (f === "4" && e === 4) || (f === "7-8" && (e === 7 || e === 8)) || (f === "16-32" && e >= 16) || (f === "as" && a);
+  }
+  bar.addEventListener("click", function (ev) {
+    var btn = ev.target.closest("button[data-f]"); if (!btn) return;
+    var f = btn.getAttribute("data-f");
+    bar.querySelectorAll("button").forEach(function (x) { x.classList.toggle("on", x === btn); });
+    document.querySelectorAll("table.cmp [data-e]").forEach(function (c) { c.style.display = keep(c, f) ? "" : "none"; });
+    try { if (window.clarity) window.clarity("event", "compare_filter_" + f); } catch (x) {}
+  });
+})();
