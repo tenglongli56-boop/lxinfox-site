@@ -3,16 +3,21 @@
 > INFOX designs and manufactures CRPA anti-jamming GNSS terminals with 4 to 32 antenna elements, and anti-jamming GNSS modules for FPV drones. Specifications are taken from INFOX datasheets.
 
 Contact: litenglong@lxinfox.com · WhatsApp +86 181 6612 6621 · https://lxinfox.com/contact/
-Sales: INFOX Navigation Technology Sdn. Bhd., 22-11, Wisma UOA II, Jalan Pinang, 50450 Kuala Lumpur, Malaysia. Design and manufacturing: Shenzhen Tenet Silicon System and Technology Co., Ltd., Shenzhen, China.
+Company: INFOX Navigation Technology Sdn. Bhd., 22-11, Wisma UOA II, Jalan Pinang, 50450 Kuala Lumpur, Malaysia.
 
 ## Products
 
 - [TX-S65-4CH-SNB](https://lxinfox.com/products/tx-s65-4ch-snb/): Ultra-Compact 4-Element Anti-Jamming GNSS Terminal
+- [TX-S65-G1-4CH-SNB](https://lxinfox.com/products/tx-s65-g1-4ch-snb/): 4-Element Anti-Jamming GNSS Terminal with GLONASS
 - [TX-009Pro-8CH-G1-WG-DT](https://lxinfox.com/products/tx-009pro-8ch-g1-wg-dt/): 8-Channel Anti-Jamming GNSS Terminal (BDS / GPS / Galileo / GLONASS)
 - [TX-009Pro-8CH-BD-WG-DT](https://lxinfox.com/products/tx-009pro-8ch-bd-wg-dt/): Dual-Band 8-Channel Anti-Jamming GNSS Terminal (B3 + B1C/L1/E1)
+- [TX-009Pro-8CH-L2-WG-DT](https://lxinfox.com/products/tx-009pro-8ch-l2-wg-dt/): Dual-Band 8-Channel Anti-Jamming GNSS Terminal (L2 + B1C/L1/E1)
+- [TX-009Pro-8CH-L5-WG-DT](https://lxinfox.com/products/tx-009pro-8ch-l5-wg-dt/): Dual-Band 8-Channel Anti-Jamming GNSS Terminal (L5/E5 + L1/B1C)
+- [TX-009-8CH-BD-WG-DT](https://lxinfox.com/products/tx-009-8ch-bd-wg-dt/): Dual-Band 8-Channel Anti-Jamming GNSS Terminal (B3 + B1C/L1/E1, standard)
 - [TX2501-AJS-4CH-DPA](https://lxinfox.com/products/tx2501-ajs-4ch-dpa/): 4-Element Anti-Jamming & Anti-Spoofing GNSS Terminal
 - [TX2504-3T7A21C-WG-DT](https://lxinfox.com/products/tx2504-3t7a21c-wg-dt/): 7-Element Anti-Jamming GNSS Terminal
 - [TX-8AT-FULL-KGR-34V](https://lxinfox.com/products/tx-8at-full-kgr-34v/): 8-Element Anti-Jamming GNSS Antenna (GPS L1 / GLONASS G1)
+- [TX-8AT-ATJ-ATSP](https://lxinfox.com/products/tx-8at-atj-atsp/): 8-Element Anti-Jamming & Anti-Spoofing GNSS Terminal (BDS B1 / GPS L1 / Galileo E1)
 - [TX2511-16A-SNB](https://lxinfox.com/products/tx2511-16a-snb/): 16-Element Anti-Jamming GNSS Terminal
 - [TX2512-AJS-16CH-DPA](https://lxinfox.com/products/tx2512-ajs-16ch-dpa/): 16-Element Anti-Jamming & Anti-Spoofing GNSS Terminal
 - [TX2609-AJS-32CH-DPA](https://lxinfox.com/products/tx2609-ajs-32ch-dpa/): 32-Element Anti-Jamming & Anti-Spoofing GNSS Terminal
@@ -33,6 +38,7 @@ Sales: INFOX Navigation Technology Sdn. Bhd., 22-11, Wisma UOA II, Jalan Pinang,
 
 ## Technical notes and videos
 
+- [Installing the TX-S65 in a DJI Matrice 4T: the full process on video](https://lxinfox.com/insights/2026-12-21-tx-s65-dji-matrice-4t-installation/)
 - [How four antennas hear GPS through a jammer: CRPA null steering explained](https://lxinfox.com/insights/2026-12-17-crpa-null-steering-explained/)
 - [ArduPilot and PX4 setup for an NMEA anti-jamming terminal](https://lxinfox.com/insights/2026-12-16-ardupilot-px4-nmea/)
 - [How many antenna elements does your platform need?](https://lxinfox.com/insights/2026-12-12-how-many-antenna-elements/)

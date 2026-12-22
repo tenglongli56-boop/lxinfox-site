@@ -799,3 +799,19 @@ html.pdb-on .hdr:not(:has(.nav.open)){transform:translateY(-100%)}
 
 /* 9q: fallback fonts + LinkedIn contact */
 /* 9q-2: caps fallback for hero title */
+
+/* 9s: label under shared product photos */
+.pd-views .pd-pnote{position:absolute;left:16px;right:16px;top:40px;margin:0;font-size:12.5px;line-height:1.45;color:#5b6570;max-width:62ch;z-index:2}
+
+
+/* 9s: answer-first summary on product pages */
+.pd-ans{max-width:74ch;margin:0 0 24px;font-size:16px;line-height:1.6}
+.pd-ans b{font-weight:600}
+
+/* 9s: About manufacturing photos */
+.co-mfg-g{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+.co-mfg-g figure{margin:0}
+.co-mfg-g img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block}
+.co-mfg-g figcaption{font-size:14px;line-height:1.5;margin-top:8px;opacity:.85}
+@media(max-width:900px){.co-mfg-g{grid-template-columns:1fr}}
+

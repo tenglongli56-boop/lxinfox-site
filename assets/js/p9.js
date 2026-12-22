@@ -347,3 +347,8 @@
     window.open("https://wa.me/" + f.dataset.wa + "?text=" + encodeURIComponent(txt), "_blank", "noopener");
   });
 })();
+
+/* 9s: photos and videos: no context menu or drag-to-save (Owner 2026-12-20). Search engines read the files from the sitemaps. */
+document.addEventListener('contextmenu', function (e) { if (e.target.closest && e.target.closest('video, img, picture, .pd-views, .gallery')) e.preventDefault(); });
+document.addEventListener('dragstart', function (e) { if (e.target.closest && e.target.closest('video, img')) e.preventDefault(); });
+
