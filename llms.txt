@@ -9,7 +9,7 @@ Company: INFOX Navigation Technology Sdn. Bhd., 22-11, Wisma UOA II, Jalan Pinan
 
 - [TX-S65-4CH-SNB](https://lxinfox.com/products/tx-s65-4ch-snb/): Ultra-Compact 4-Element Anti-Jamming GNSS Terminal
 - [TX-S65-G1-4CH-SNB](https://lxinfox.com/products/tx-s65-g1-4ch-snb/): 4-Element Anti-Jamming GNSS Terminal with GLONASS
-- [TX-009Pro-8CH-G1-WG-DT](https://lxinfox.com/products/tx-009pro-8ch-g1-wg-dt/): 8-Channel Anti-Jamming GNSS Terminal (BDS / GPS / Galileo / GLONASS)
+- [TX-009Pro-8CH-G1-WG-DT](https://lxinfox.com/products/tx-009pro-8ch-g1-wg-dt/): 4-Element Anti-Jamming GNSS Terminal (BDS / GPS / Galileo / GLONASS)
 - [TX-009Pro-8CH-BD-WG-DT](https://lxinfox.com/products/tx-009pro-8ch-bd-wg-dt/): Dual-Band 8-Channel Anti-Jamming GNSS Terminal (B3 + B1C/L1/E1)
 - [TX-009Pro-8CH-L2-WG-DT](https://lxinfox.com/products/tx-009pro-8ch-l2-wg-dt/): Dual-Band 8-Channel Anti-Jamming GNSS Terminal (L2 + B1C/L1/E1)
 - [TX-009Pro-8CH-L5-WG-DT](https://lxinfox.com/products/tx-009pro-8ch-l5-wg-dt/): Dual-Band 8-Channel Anti-Jamming GNSS Terminal (L5/E5 + L1/B1C)
