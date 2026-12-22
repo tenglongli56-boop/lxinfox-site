@@ -166,6 +166,9 @@
     var f = btn.getAttribute("data-f");
     bar.querySelectorAll("button").forEach(function (x) { x.classList.toggle("on", x === btn); });
     document.querySelectorAll("table.cmp [data-e]").forEach(function (c) { c.style.display = keep(c, f) ? "" : "none"; });
+    var hs = document.querySelectorAll("table.cmp thead th[data-e]"), all = hs.length / 2, shown = 0;
+    hs.forEach(function (h, i) { if (i < all && h.style.display !== "none") shown++; });
+    var n = bar.querySelector(".cmp-n"); if (n) n.textContent = "Showing " + shown + " of " + all;
     try { if (window.clarity) window.clarity("event", "compare_filter_" + f); } catch (x) {}
   });
 })();
