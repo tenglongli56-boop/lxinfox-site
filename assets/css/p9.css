@@ -816,3 +816,6 @@ html.pdb-on .hdr:not(:has(.nav.open)){transform:translateY(-100%)}
 .co-mfg-g figcaption{font-size:14px;line-height:1.5;margin-top:8px;opacity:.85}
 @media(max-width:900px){.co-mfg-g{grid-template-columns:1fr}}
 
+
+/* 9v: pipe tables inside insight articles */
+.ins-body .prose .tbl-wrap{margin:18px 0 22px}.ins-body .prose table.t td,.ins-body .prose table.t th{vertical-align:top}
