@@ -833,3 +833,8 @@ table.cmp tr.cmp-q .btn{white-space:nowrap}
 .hero-cmp{margin:14px 0 0;font-size:15px}
 .hero-cmp a{color:#fff;opacity:.85;text-decoration:underline;text-underline-offset:3px}
 .hero-cmp a:hover{opacity:1}
+
+/* 9zb: contact form, "email only" made visible; reply time beside the button */
+.rq-only{margin:0 0 16px;padding:10px 14px;border-left:3px solid var(--red,#d72f2f);background:#f6f7f9;border-radius:0 6px 6px 0;color:var(--ink,#0b0d10)}
+.rq-sla{display:inline-block;margin-left:14px;font-size:14px;color:var(--ink-3,#5b6470);vertical-align:middle}
+@media (max-width:560px){.rq-sla{display:block;margin:10px 0 0}}
