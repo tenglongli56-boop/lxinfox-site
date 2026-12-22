@@ -38,6 +38,7 @@ Company: INFOX Navigation Technology Sdn. Bhd., 22-11, Wisma UOA II, Jalan Pinan
 
 ## Technical notes and videos
 
+- [Anti-jamming antenna, CRPA, nulling antenna: which term means what](https://lxinfox.com/insights/2026-12-22-anti-jamming-antenna-crpa-terms/)
 - [One band, several constellations: what dual-band anti-jamming takes](https://lxinfox.com/insights/2026-12-22-dual-band-anti-jamming/)
 - [How much jamming can a GNSS receiver take on its own?](https://lxinfox.com/insights/2026-12-22-gnss-receiver-jamming-tolerance/)
 - [Installing the TX-S65 in a DJI Matrice 4T: the full process on video](https://lxinfox.com/insights/2026-12-21-tx-s65-dji-matrice-4t-installation/)

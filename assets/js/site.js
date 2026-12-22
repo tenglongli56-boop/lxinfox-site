@@ -48,6 +48,7 @@
     function fallback(model, body) {
       location.href = "mailto:" + MAIL + "?subject=" + encodeURIComponent("Request – " + model) + "&body=" + encodeURIComponent(body);
       document.getElementById("rfq-ok").style.display = "block";
+      try { if (window.clarity) window.clarity("event", "rfq_mailto"); } catch (x) {}
     }
     form.addEventListener("submit", function (e) {
       e.preventDefault();
@@ -64,6 +65,7 @@
       var data = {access_key: key, subject: "lxinfox.com request – " + model + " – " + who, from_name: "lxinfox.com", replyto: v("email")};
       rows.forEach(function (r) { if (r[1] !== "name" && r[1] !== "email") data[r[0]] = v(r[1]); });
       data["Terminal of interest"] = model; data["What must the system do"] = v("message"); data["Page"] = location.href;
+      data["Came from"] = document.referrer || "direct or not passed";   // 9w: which page or site sent the visitor to the form
       data.email = v("email"); data.name = v("name");
       fetch("https://api.web3forms.com/submit", {method: "POST", headers: {"Content-Type": "application/json", "Accept": "application/json"},
         body: JSON.stringify(data)})
@@ -72,6 +74,7 @@
           if (!j.success) throw new Error("send failed");
           form.querySelectorAll("label,button,h2,p.note").forEach(function (x) { x.style.display = "none"; });
           var ok = document.getElementById("rfq-sent"); if (ok) ok.style.display = "block";
+          try { if (window.clarity) window.clarity("event", "rfq_sent"); } catch (x) {}
         })
         .catch(function () { btn.disabled = false; btn.textContent = "Send request"; fallback(model, body); });
     });
@@ -131,4 +134,21 @@
     });
   }, {rootMargin: "400px"});
   fs.forEach(function (f) { io.observe(f); });
+})();
+
+/* 9w: conversion events for Microsoft Clarity (already on the site; no extra tracker, nothing typed is sent).
+   Dashboard → Filters → Custom events: whatsapp_click, email_click, pdf_download, quote_click, youtube_click, video_play, call_request, rfq_sent, rfq_mailto */
+(function () {
+  function ev(n) { try { if (window.clarity) window.clarity("event", n); } catch (e) {} }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest ? e.target.closest("a[href]") : null; if (!a) return;
+    var h = a.getAttribute("href") || "";
+    if (/^https:\/\/wa\.me\//.test(h)) ev("whatsapp_click");
+    else if (/^mailto:/.test(h)) ev("email_click");
+    else if (/\.pdf(\?|#|$)/i.test(h)) ev("pdf_download");
+    else if (/^\/contact\/\?model=/.test(h)) ev("quote_click");
+    else if (/youtube\.com|youtu\.be/.test(h)) ev("youtube_click");
+  }, true);
+  document.addEventListener("play", function (e) { var v = e.target; if (v && v.tagName === "VIDEO" && !v.muted) ev("video_play"); }, true);
+  document.addEventListener("submit", function (e) { if (e.target && e.target.id === "callreq") ev("call_request"); }, true);
 })();
