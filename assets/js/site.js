@@ -172,3 +172,12 @@
     try { if (window.clarity) window.clarity("event", "compare_filter_" + f); } catch (x) {}
   });
 })();
+
+/* 9zc: confirmation when an INFOX device switches its own visits out of (or back into) the site statistics */
+(function () {
+  var m = /[?&]internal=([01])(&|$)/.exec(location.search); if (!m) return;
+  var d = document.createElement("div"); d.setAttribute("role", "status");
+  d.style.cssText = "position:fixed;left:16px;top:16px;z-index:9999;background:#0b1220;color:#fff;padding:12px 16px;border-radius:6px;font-size:15px";
+  d.textContent = window.lxInternal ? "Internal device: visits from this browser are not counted." : "Visits from this browser are counted.";
+  document.body.appendChild(d);
+})();
