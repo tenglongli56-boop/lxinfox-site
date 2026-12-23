@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 640" width="600" height="640" font-family="Arial, Helvetica, sans-serif" role="img">
+<title>Wiring diagram: DJI M400 to INFOX terminal, RF cable and power cable</title>
+<rect width="600" height="640" fill="#fff"/>
+<rect x="16" y="16" width="568" height="140" rx="12" fill="#F3F5F7" stroke="#0A0D10" stroke-width="2"/>
+<text x="36" y="50" font-size="24" font-weight="700" fill="#0A0D10" text-anchor="start">DJI M400</text>
+<text x="36" y="104" font-size="19" font-weight="700" fill="#0A0D10" text-anchor="start">Standard antenna</text>
+<text x="36" y="128" font-size="18" font-weight="400" fill="#4A5662" text-anchor="start">cable (antenna removed)</text>
+<text x="330" y="104" font-size="19" font-weight="700" fill="#0A0D10" text-anchor="start">E-Port</text>
+<text x="330" y="128" font-size="18" font-weight="400" fill="#D42F30" text-anchor="start">output set to 13.6 V, 2.5 A</text>
+<line x1="70" y1="156" x2="70" y2="484" stroke="#146CAD" stroke-width="6"/>
+<rect x="56" y="150" width="28" height="30" rx="4" fill="#C9A24B" stroke="#0A0D10" stroke-width="2"/>
+<text x="98" y="178" font-size="19" font-weight="700" fill="#0A0D10" text-anchor="start">IPEX</text>
+<text x="98" y="306" font-size="20" font-weight="700" fill="#146CAD" text-anchor="start">RF cable</text>
+<text x="98" y="331" font-size="18" font-weight="400" fill="#4A5662" text-anchor="start">shielded, 80 cm</text>
+<text x="98" y="355" font-size="18" font-weight="400" fill="#4A5662" text-anchor="start">(step 3)</text>
+<rect x="54" y="456" width="32" height="34" rx="4" fill="#C9A24B" stroke="#0A0D10" stroke-width="2"/>
+<text x="98" y="474" font-size="19" font-weight="700" fill="#0A0D10" text-anchor="start">SMA</text>
+<line x1="350" y1="156" x2="350" y2="484" stroke="#D42F30" stroke-width="6"/>
+<rect x="336" y="150" width="28" height="30" rx="7" fill="#AEB7C0" stroke="#0A0D10" stroke-width="2"/>
+<text x="378" y="178" font-size="19" font-weight="700" fill="#0A0D10" text-anchor="start">USB-C</text>
+<text x="378" y="232" font-size="20" font-weight="700" fill="#D42F30" text-anchor="start">Power cable</text>
+<text x="378" y="257" font-size="18" font-weight="400" fill="#4A5662" text-anchor="start">USB-C to XT30</text>
+<rect x="330" y="292" width="40" height="28" rx="3" fill="#1D252D"/><rect x="330" y="322" width="40" height="28" rx="3" fill="#F2B705" stroke="#0A0D10" stroke-width="2"/>
+<text x="384" y="327" font-size="19" font-weight="700" fill="#0A0D10" text-anchor="start">XT30 joint</text>
+<text x="378" y="390" font-size="20" font-weight="700" fill="#D42F30" text-anchor="start">Terminal data cable</text>
+<text x="378" y="415" font-size="18" font-weight="400" fill="#4A5662" text-anchor="start">(its XT30 power lead)</text>
+<rect x="328" y="456" width="44" height="34" rx="3" fill="#AEB7C0" stroke="#0A0D10" stroke-width="2"/>
+<rect x="16" y="484" width="568" height="140" rx="12" fill="#0A1220"/>
+<text x="36" y="524" font-size="19" font-weight="700" fill="#fff" text-anchor="start">RF port</text>
+<text x="330" y="524" font-size="19" font-weight="700" fill="#fff" text-anchor="start">Data / power connector</text>
+<text x="36" y="580" font-size="24" font-weight="700" fill="#fff" text-anchor="start">INFOX anti-jamming terminal</text>
+<text x="36" y="606" font-size="18" font-weight="400" fill="#C5CED6" text-anchor="start">replaces the standard GNSS antenna</text>
+</svg>
