@@ -4,6 +4,38 @@
   var wa = function (t) { return "https://wa.me/" + WA + "?text=" + encodeURIComponent(t); };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
 
+  // 9zh: where the visit came from (video, social post, search), so an enquiry can be traced to it. First page of the visit only: utm_* or the
+  // referring site, plus the landing page. Kept in sessionStorage (gone when the tab closes); in Europe nothing is stored and only the
+  // current page's own address is used. Added to the request form and, as a short code, to the WhatsApp text the visitor can edit.
+  var SRC = (function () {
+    var q = function (n) { return (new URLSearchParams(location.search).get(n) || "").toLowerCase().replace(/[^a-z0-9._-]/g, "").slice(0, 40); };
+    var host = "", keep = true, old = null, now = null;
+    try { host = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, "") : ""; } catch (e) {}
+    var inside = host === location.hostname.replace(/^www\./, "");
+    try { keep = !/^(Europe|Atlantic|Arctic)\//.test(Intl.DateTimeFormat().resolvedOptions().timeZone) && !/^Asia\/(Nicosia|Famagusta)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone); } catch (e) { keep = false; }
+    try { old = keep ? JSON.parse(sessionStorage.getItem("lx_src") || "null") : null; } catch (e) {}
+    var us = q("utm_source");
+    if (us || (!inside && (host || location.pathname === "/watch/"))) now = {s: us || host || "watch", m: q("utm_medium"), c: q("utm_campaign"), p: location.pathname};
+    var r = us ? now : (old || now);
+    if (keep && r && r !== old) { try { sessionStorage.setItem("lx_src", JSON.stringify(r)); } catch (e) {} }
+    return r;
+  })();
+  var CODE = (function () {
+    if (!SRC) return "";
+    var L = [[/youtu/, "yt"], [/linkedin|lnkd/, "li"], [/facebook|^fb/, "fb"], [/instagram/, "ig"], [/tiktok/, "tt"], [/^x$|(^|\.)x\.com$|twitter|^t\.co$/, "x"], [/^vk$|(^|\.)vk\.(com|ru)$/, "vk"], [/^pdf$/, "pdf"], [/^watch$/, "watch"],
+      [/gemini/, "gemini"], [/chatgpt|openai/, "chatgpt"], [/perplexity/, "perplexity"], [/google/, "google"], [/bing/, "bing"]];
+    for (var i = 0; i < L.length; i++) if (L[i][0].test(SRC.s)) return L[i][1] + (SRC.c ? "-" + SRC.c : "");
+    return "";
+  })();
+  window.lxRef = function (t) { return CODE && t.indexOf("(ref: ") < 0 ? t.replace(/\s+$/, "") + " (ref: " + CODE + ")" : t; };
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest ? e.target.closest('a[href^="https://wa.me/"]') : null; if (!a) return;
+    try {
+      var u = new URL(a.href), t = u.searchParams.get("text") || "Hello INFOX, I have a question about: " + document.title.replace(/ \| INFOX$/, "") + ".";
+      a.href = u.origin + u.pathname + "?text=" + encodeURIComponent(window.lxRef(t));
+    } catch (x) {}
+  }, true);
+
   // mobile menu
   var btn = document.querySelector(".menu-btn"), nav = document.getElementById("nav");
   if (btn && nav) btn.addEventListener("click", function () {
@@ -57,7 +89,7 @@
       var model = sel.options[sel.selectedIndex].getAttribute("data-m") || "Not sure yet", v = function (n) { return form.elements[n] ? form.elements[n].value.trim() : ""; };
       var rows = [["Name", "name"], ["Company", "company"], ["Email", "email"], ["Phone / WhatsApp", "phone"], ["Country / region", "country"],
         ["Platform", "platform"], ["Quantity", "quantity"], ["Mounting space / weight", "envelope"], ["Interference expected", "rf_environment"]];
-      var body = rows.map(function (r) { return r[0] + ": " + v(r[1]); }).join("\n") + "\nTerminal: " + model + "\n\n" + v("message") + "\n\n(sent from lxinfox.com)";
+      var body = rows.map(function (r) { return r[0] + ": " + v(r[1]); }).join("\n") + "\nTerminal: " + model + "\n\n" + v("message") + "\n\n(sent from lxinfox.com" + (CODE ? ", ref: " + CODE : "") + ")";
       if (!key) { fallback(model, body); return; }
       btn.disabled = true; btn.textContent = "Sending…";
       // 9p: only the email is required (Owner: no hurdles for any interested visitor); the subject names whoever is known
@@ -66,6 +98,7 @@
       rows.forEach(function (r) { if (r[1] !== "name" && r[1] !== "email") data[r[0]] = v(r[1]); });
       data["Terminal of interest"] = model; data["What must the system do"] = v("message"); data["Page"] = location.href;
       data["Came from"] = document.referrer || "direct or not passed";   // 9w: which page or site sent the visitor to the form
+      if (SRC) { data["First source"] = [SRC.s, SRC.m, SRC.c].filter(Boolean).join(" / "); data["Landing page"] = SRC.p; }   // 9zh
       data.email = v("email"); data.name = v("name");
       fetch("https://api.web3forms.com/submit", {method: "POST", headers: {"Content-Type": "application/json", "Accept": "application/json"},
         body: JSON.stringify(data)})
@@ -146,7 +179,7 @@
     if (/^https:\/\/wa\.me\//.test(h)) ev("whatsapp_click");
     else if (/^mailto:/.test(h)) ev("email_click");
     else if (/\.pdf(\?|#|$)/i.test(h)) ev("pdf_download");
-    else if (/^\/contact\/\?model=/.test(h)) ev("quote_click");
+    else if (/^\/contact\//.test(h)) ev("quote_click");
     else if (/youtube\.com|youtu\.be/.test(h)) ev("youtube_click");
   }, true);
   document.addEventListener("play", function (e) { var v = e.target; if (v && v.tagName === "VIDEO" && !v.muted) ev("video_play"); }, true);

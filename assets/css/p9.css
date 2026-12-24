@@ -843,3 +843,18 @@ table.cmp tr.cmp-q .btn{white-space:nowrap}
 .tvid{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:center}
 .tvid-v{display:block;width:100%;height:auto;aspect-ratio:9/16;background:#000;border-radius:6px}
 @media (max-width:640px){.tvid{grid-template-columns:1fr}.tvid-v{max-width:300px;margin:0 auto}}
+
+/* 9zh: next steps under a video, /watch/, checklist entries */
+.wcta{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 4px}.wcta .btn{margin:0}
+.wgrid{margin-top:22px}.wgrid .pcard{color:var(--ink)}
+.gd-cl{margin:18px 0 0}
+.cl-sec{padding-top:0}
+.cl-card{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding:clamp(18px,2.4vw,28px);border:1px solid var(--line);border-left:3px solid var(--red);border-radius:6px}
+.cl-card h2{font-size:clamp(20px,1.8vw,26px);margin:0 0 6px}.cl-card p{margin:0;max-width:640px}
+@media (max-width:480px){.wcta .btn{flex:1 1 100%;text-align:center;justify-content:center}}
+
+.wgrid .pcard .eyebrow{color:var(--red)}.wgrid .pcard .name{color:#4a5560}
+.gd-cl+.gd-video{margin-top:18px}
+
+/* 9zi: case cards with result and test conditions */
+.case-r{display:block;margin:8px 0 6px;font-size:16px;line-height:1.35;color:var(--red)}.case-c{display:block;margin:0 0 12px;font-size:14px;line-height:1.45;color:#4a5560}

@@ -344,7 +344,7 @@
     if (em.value && !em.checkValidity()) { em.focus(); em.setAttribute("aria-invalid", "true"); return; }
     em.removeAttribute("aria-invalid");
     var txt = "Hello INFOX, please call me to discuss a project." + (em.value ? " Email: " + em.value + "." : "") + (tm.value ? " Preferred time: " + tm.value + "." : "");
-    window.open("https://wa.me/" + f.dataset.wa + "?text=" + encodeURIComponent(txt), "_blank", "noopener");
+    window.open("https://wa.me/" + f.dataset.wa + "?text=" + encodeURIComponent(window.lxRef ? window.lxRef(txt) : txt), "_blank", "noopener");
   });
 })();
 
