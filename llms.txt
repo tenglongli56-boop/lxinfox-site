@@ -10,11 +10,11 @@ Company: INFOX Navigation Technology Sdn. Bhd., 22-11, Wisma UOA II, Jalan Pinan
 - [TX-S65-4CH-SNB](https://lxinfox.com/products/tx-s65-4ch-snb/): Ultra-Compact 4-Element Anti-Jamming GNSS Terminal
 - [TX-S65-G1-4CH-SNB](https://lxinfox.com/products/tx-s65-g1-4ch-snb/): 4-Element Anti-Jamming GNSS Terminal with GLONASS
 - [TX-009Pro-8CH-G1-WG-DT](https://lxinfox.com/products/tx-009pro-8ch-g1-wg-dt/): 4-Element Anti-Jamming GNSS Terminal (BDS / GPS / Galileo / GLONASS)
-- [TX-009Pro-8CH-BD-WG-DT](https://lxinfox.com/products/tx-009pro-8ch-bd-wg-dt/): Dual-Band 8-Channel Anti-Jamming GNSS Terminal (B3 + B1C/L1/E1)
-- [TX-009Pro-8CH-L2-WG-DT](https://lxinfox.com/products/tx-009pro-8ch-l2-wg-dt/): Dual-Band 8-Channel Anti-Jamming GNSS Terminal (L2 + B1C/L1/E1)
-- [TX-009Pro-8CH-L5-WG-DT](https://lxinfox.com/products/tx-009pro-8ch-l5-wg-dt/): Dual-Band 8-Channel Anti-Jamming GNSS Terminal (L5/E5 + L1/B1C)
 - [TX-009-8CH-BD-WG-DT](https://lxinfox.com/products/tx-009-8ch-bd-wg-dt/): Dual-Band 8-Channel Anti-Jamming GNSS Terminal (B3 + B1C/L1/E1, standard)
 - [TX2501-AJS-4CH-DPA](https://lxinfox.com/products/tx2501-ajs-4ch-dpa/): 4-Element Anti-Jamming & Anti-Spoofing GNSS Terminal
+- [TX-009Pro-8CH-L2-WG-DT](https://lxinfox.com/products/tx-009pro-8ch-l2-wg-dt/): Dual-Band 8-Channel Anti-Jamming GNSS Terminal (L2 + B1C/L1/E1)
+- [TX-009Pro-8CH-L5-WG-DT](https://lxinfox.com/products/tx-009pro-8ch-l5-wg-dt/): Dual-Band 8-Channel Anti-Jamming GNSS Terminal (L5/E5 + L1/B1C)
+- [TX-009Pro-8CH-BD-WG-DT](https://lxinfox.com/products/tx-009pro-8ch-bd-wg-dt/): Dual-Band 8-Channel Anti-Jamming GNSS Terminal (B3 + B1C/L1/E1)
 - [TX2504-3T7A21C-WG-DT](https://lxinfox.com/products/tx2504-3t7a21c-wg-dt/): 7-Element Anti-Jamming GNSS Terminal
 - [TX-8AT-FULL-KGR-34V](https://lxinfox.com/products/tx-8at-full-kgr-34v/): 8-Element Anti-Jamming GNSS Antenna (GPS L1 / GLONASS G1)
 - [TX-8AT-ATJ-ATSP](https://lxinfox.com/products/tx-8at-atj-atsp/): 8-Element Anti-Jamming & Anti-Spoofing GNSS Terminal (BDS B1 / GPS L1 / Galileo E1)
@@ -31,6 +31,8 @@ Company: INFOX Navigation Technology Sdn. Bhd., 22-11, Wisma UOA II, Jalan Pinan
 - [Technology guides](https://lxinfox.com/technology/)
 - [CRPA fundamentals](https://lxinfox.com/technology/crpa/)
 - [Resources: datasheets and integration guides](https://lxinfox.com/resources/)
+- [GPS jammer distance and J/S calculator](https://lxinfox.com/tools/jammer-distance/)
+- [Russian version](https://lxinfox.com/ru/)
 - [FAQ](https://lxinfox.com/faq/)
 - [News and insights](https://lxinfox.com/insights/)
 - [About INFOX](https://lxinfox.com/about/)

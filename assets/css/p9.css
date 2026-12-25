@@ -44,7 +44,7 @@ html.pf-out body{opacity:0;transition:opacity .17s ease}
 .mega a{color:#dfe4e9;text-decoration:none;border:0;padding:0}
 .mega .mh{display:block;font-family:var(--disp);font-weight:600;line-height:1.15;margin:0 0 .5em;letter-spacing:-.01em}
 .mega .mh4{font:500 10.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#7d8894;margin:0 0 14px}
-.pills{display:inline-flex;border-radius:999px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.12)}
+.langsw{font:700 12px/1 var(--disp);letter-spacing:.08em;color:#fff!important;text-decoration:none;padding:12px 8px;opacity:.85}.langsw:hover{opacity:1;color:var(--red)}.pills{display:inline-flex;border-radius:999px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.12)}
 .pills a{font:700 11.5px/1 var(--disp);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;padding:11px 16px}
 .pill-shop{background:#fff;color:var(--ink)!important}.pill-quote{background:var(--red);color:#fff!important}.pill-quote:hover{background:var(--red-d)}
 @media (max-width:960px){.mega{display:none}.nv-t{padding:12px 0!important;font-size:15px}.nv-t .chev{display:none}.pills{display:none}}
@@ -858,3 +858,23 @@ table.cmp tr.cmp-q .btn{white-space:nowrap}
 
 /* 9zi: case cards with result and test conditions */
 .case-r{display:block;margin:8px 0 6px;font-size:16px;line-height:1.35;color:var(--red)}.case-c{display:block;margin:0 0 12px;font-size:14px;line-height:1.45;color:#4a5560}
+
+/* ---------- 9zq: jammer calculator, Russian pages ---------- */
+.jd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.jd-f{display:grid;gap:18px;background:#fff;border:1px solid var(--line);padding:clamp(20px,3vw,32px)}
+.jd-f label{display:block;font-weight:600;font-size:15px}.jd-f label input{margin-top:6px;font-size:18px}.jd-f .jd-c{display:flex;gap:10px;align-items:center}.jd-f .jd-c input{width:20px;height:20px;margin:0;accent-color:var(--red)}
+.jd-ps{display:none;gap:8px;margin:10px 0 0;flex-wrap:wrap}.jd.js .jd-ps{display:flex}.jd-ps button{font:600 14px/1 var(--body);min-height:40px;padding:0 14px;background:#fff;border:1px solid #9aa4ae;cursor:pointer;color:var(--ink)}.jd-ps button:hover{border-color:var(--ink);background:var(--paper)}
+.jd-n{font:600 clamp(56px,8vw,96px)/1 var(--disp);letter-spacing:0;margin:4px 0 14px}.jd-r .btns{margin-top:22px}
+.jd-t{grid-column:1/-1;background:#fff}.jd-t[hidden]{display:none}.jd-t small{display:block;color:var(--muted);font-size:12.5px}.jd-t td{vertical-align:top}.jd-t a.mono,.ru table.t a.mono{white-space:nowrap}.jd-t tr.ok td:nth-child(2) b{color:#0b6b3a}.jd-t tr.no td{color:var(--muted)}.jd-t tr.no td:nth-child(2) b{font-weight:500}
+.jd:not(.js) .jd-r{display:none}
+.jd-top{padding:34px 0 40px!important}
+@media (max-width:860px){.jd{grid-template-columns:minmax(0,1fr)}}
+@font-face{font-family:"IBM Plex Sans";font-weight:400;font-display:swap;src:url(../fonts/ibm-plex-sans-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"IBM Plex Sans";font-weight:500;font-display:swap;src:url(../fonts/ibm-plex-sans-cyrillic-500-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"IBM Plex Sans";font-weight:600;font-display:swap;src:url(../fonts/ibm-plex-sans-cyrillic-600-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"IBM Plex Mono";font-weight:400;font-display:swap;src:url(../fonts/ibm-plex-mono-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"IBM Plex Mono";font-weight:500;font-display:swap;src:url(../fonts/ibm-plex-mono-cyrillic-500-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+.ru{--disp:"IBM Plex Sans","Plex Fallback",Arial,sans-serif}.ru h1,.ru h2{letter-spacing:-.02em;line-height:1.1}.ru h1{font-size:clamp(32px,4.4vw,54px)}
+.ru .hero .display{font-family:var(--disp);font-weight:600;font-size:clamp(36px,5.6vw,76px);line-height:1.02;max-width:11em}
+.ru .ru-m{display:block;font:500 16px/1.5 var(--mono);letter-spacing:0;color:var(--muted);margin-bottom:8px}.ru .stats b{font-size:clamp(22px,2.2vw,30px)}
+@media (max-width:960px){.ru .nav .nv-t{display:block}}
