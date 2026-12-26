@@ -33,6 +33,8 @@ Company: INFOX Navigation Technology Sdn. Bhd., 22-11, Wisma UOA II, Jalan Pinan
 - [Resources: datasheets and integration guides](https://lxinfox.com/resources/)
 - [GPS jammer distance and J/S calculator](https://lxinfox.com/tools/jammer-distance/)
 - [Russian version](https://lxinfox.com/ru/)
+- [Arabic version](https://lxinfox.com/ar/)
+- [Turkish version](https://lxinfox.com/tr/)
 - [FAQ](https://lxinfox.com/faq/)
 - [News and insights](https://lxinfox.com/insights/)
 - [About INFOX](https://lxinfox.com/about/)
@@ -40,6 +42,7 @@ Company: INFOX Navigation Technology Sdn. Bhd., 22-11, Wisma UOA II, Jalan Pinan
 
 ## Technical notes and videos
 
+- [How to test a GNSS anti-jamming terminal: 3 rules](https://lxinfox.com/insights/2026-12-25-how-to-test-anti-jamming-terminal/)
 - [Can you add an anti-jamming antenna to a DJI drone? Six models compared](https://lxinfox.com/insights/2026-12-23-anti-jamming-antenna-dji-drones/)
 - [GNSS jamming vs spoofing, explained in 90 seconds](https://lxinfox.com/insights/2026-12-23-jamming-vs-spoofing-explained/)
 - [Anti-jamming antenna, CRPA, nulling antenna: which term means what](https://lxinfox.com/insights/2026-12-22-anti-jamming-antenna-crpa-terms/)

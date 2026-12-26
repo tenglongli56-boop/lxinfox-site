@@ -352,3 +352,9 @@
 document.addEventListener('contextmenu', function (e) { if (e.target.closest && e.target.closest('video, img, picture, .pd-views, .gallery')) e.preventDefault(); });
 document.addEventListener('dragstart', function (e) { if (e.target.closest && e.target.closest('video, img')) e.preventDefault(); });
 
+
+/* 9zu: close the language menu on an outside click or Escape */
+(function(){var d=document.querySelector("details.lang");if(!d)return;document.addEventListener("click",function(e){if(!d.contains(e.target))d.open=false});document.addEventListener("keydown",function(e){if(e.key==="Escape"&&d.open){d.open=false;d.querySelector("summary").focus()}})})();
+
+/* 9zu: phones: say that a wide table scrolls sideways */
+(function(){if(innerWidth>760)return;var t={en:"Swipe the table sideways to see all columns.",ru:"Прокрутите таблицу вбок, чтобы увидеть все столбцы.",ar:"اسحب الجدول جانبيًا لعرض جميع الأعمدة.",tr:"Tüm sütunları görmek için tabloyu yana kaydırın."}[(document.documentElement.lang||"en").slice(0,2)];if(!t)return;document.querySelectorAll("main .tbl-wrap").forEach(function(w){if(w.clientWidth&&w.scrollWidth-w.clientWidth>24){var p=document.createElement("p");p.className="note tbl-hint";p.textContent=t;w.parentNode.insertBefore(p,w)}})})();

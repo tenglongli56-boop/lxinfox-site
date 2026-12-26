@@ -1,0 +1,36 @@
+/* 9zu: Arabic pages only (right to left). Loaded after site.css and p9.css. */
+@font-face{font-family:"Plex Arabic";font-weight:400;font-display:swap;src:url(../fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:"Plex Arabic";font-weight:500;font-display:swap;src:url(../fonts/ibm-plex-sans-arabic-arabic-500-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:"Plex Arabic";font-weight:600 700;font-display:swap;src:url(../fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFC}
+.ar{--disp:"Plex Arabic","IBM Plex Sans","Plex Fallback",Tahoma,Arial,sans-serif;--body:"Plex Arabic","IBM Plex Sans","Plex Fallback",Tahoma,Arial,sans-serif;font-family:var(--body);line-height:1.75}
+.ar *{letter-spacing:0!important}
+.ar .eyebrow,.ar .fh,.ar .crumbs,.ar .btn,.ar .note,.ar .tag,.ar th,.ar label,.ar .stats span,.ar .nv-t,.ar .mbar a,.ar .menu-btn,.ar .pill-quote,.ar figcaption{font-family:var(--body);text-transform:none}
+.ar h1,.ar h2,.ar h3{line-height:1.35;font-family:var(--disp)}.ar h1{font-size:clamp(30px,4vw,50px)}.ar h2{font-size:clamp(25px,2.8vw,36px)}
+.ar .hero .display{font-family:var(--disp);font-weight:600;font-size:clamp(36px,5.2vw,70px);line-height:1.25;max-width:12em}.ar .hero .display em{font-style:normal}
+.ar .ar-m{display:block;font:500 16px/1.5 var(--mono);color:var(--muted);margin-bottom:8px;text-align:right}
+.ar .stats b{font-size:clamp(22px,2.2vw,30px)}
+.ar table.t th,.ar table.t td{text-align:right}.ar table.t a.mono{white-space:nowrap;display:inline-block}
+.ar td.num{unicode-bidi:plaintext}.ar td.num small{unicode-bidi:plaintext;text-align:right}
+.ar [data-out],.ar .jd-ps button{direction:ltr;unicode-bidi:isolate}.ar [data-out]{text-align:right}
+.ar ul,.ar ol{padding-left:0;padding-right:1.3em}.ar .ftr ul,.ar .nav ul{padding-right:0}
+.ar input[dir=ltr]{text-align:right}
+.ar .fab{right:auto;left:20px}
+.ar .skip{left:auto;right:-9999px}.ar .skip:focus{right:12px;left:auto}
+.ar .hero .wrap{text-shadow:0 1px 14px rgba(0,0,0,.7)}
+.ar a.arrow::after{display:inline-block;transform:scaleX(-1)}
+@media (max-width:960px){.ar .nav .nv-t{display:block}}
+.ar .hp{left:auto!important;right:-9999px!important}
+.ar table.t td.num,.ar table.t td.num small{font-family:var(--body)}
+.ar table.t a.mono{white-space:nowrap!important;word-break:normal;overflow-wrap:normal}
+@media (min-width:961px){.ar .hero-in{display:flex;flex-direction:column;align-items:flex-end}.ar .hero-in>*{width:min(600px,46%);max-width:none!important}.ar .hero .display{font-size:clamp(38px,4.4vw,62px)}}
+html .ar main table.t td a.mono,html .ar main table.t td bdi{white-space:nowrap!important;word-break:keep-all!important;overflow-wrap:normal!important}
+.ar .tbl-wrap{overflow-x:auto}
+html .ar main .tbl-wrap table.t:has(thead){width:max-content;min-width:100%}
+html .ar main .tbl-wrap table.t:has(thead) td{max-width:420px}
+.ar .ann[hidden]{display:none}
+.ar .ann bdi{white-space:nowrap}
+@media (max-width:600px){.ar main .tbl-wrap table.t:not(:has(thead)) th{width:38%}.ar main .tbl-wrap table.t:not(:has(thead)) th,.ar main .tbl-wrap table.t:not(:has(thead)) td{padding-left:10px;padding-right:10px}}
+.ar .stage span,.ar main span:has(+img),.ar .stage figcaption{unicode-bidi:plaintext}
+/* wide tables on phones: the first column is on the right, more columns are on the left */
+@media (max-width:760px){.ar .tbl-wrap table.t tr>:first-child{left:auto!important;right:0;box-shadow:-1px 0 0 var(--line)!important}
+.ar .tbl-wrap{background:linear-gradient(to right,#fff 45%,rgba(255,255,255,0)) left/30px 100% no-repeat local,radial-gradient(farthest-side at 0 50%,rgba(10,13,16,.2),rgba(10,13,16,0)) left/14px 100% no-repeat scroll,#fff}}

@@ -41,7 +41,7 @@
   if (btn && nav) btn.addEventListener("click", function () {
     var open = nav.classList.toggle("open");
     btn.setAttribute("aria-expanded", open ? "true" : "false");
-    btn.textContent = open ? (document.documentElement.lang === "ru" ? "Закрыть" : "Close") : (document.documentElement.lang === "ru" ? "Меню" : "Menu");
+    var ml = {ru: ["Закрыть", "Меню"], ar: ["إغلاق", "القائمة"]}[document.documentElement.lang] || ["Close", "Menu"]; btn.textContent = ml[open ? 0 : 1];
   });
 
   // product selector (/products/)

@@ -1,0 +1,64 @@
+WEBVTT
+
+00:00:00.050 --> 00:00:04.010
+Bu Matrice 4T'nin üstünde karıştırma önleyici bir ünite var.
+
+00:00:04.010 --> 00:00:07.070
+İHA hâlâ kendi GNSS alıcısını kullanıyor.
+
+00:00:07.150 --> 00:00:09.380
+Ünite orijinal antenin yerini alır,
+
+00:00:09.380 --> 00:00:10.690
+karıştırmayı bastırır
+
+00:00:10.690 --> 00:00:13.590
+ve uydu sinyalini İHA'ya iletir.
+
+00:00:13.800 --> 00:00:15.500
+Birinci adım: anten.
+
+00:00:15.500 --> 00:00:18.730
+Üst kapağı açın ve anten modülünü çıkarın.
+
+00:00:18.730 --> 00:00:20.420
+Orijinal anten sökülür
+
+00:00:20.420 --> 00:00:22.390
+ve RF kablosu bağlanır.
+
+00:00:22.550 --> 00:00:23.710
+İkinci adım: besleme.
+
+00:00:23.710 --> 00:00:27.000
+İHA'nın kendi GNSS modülünden alın, ama önce gerilimi ölçün.
+
+00:00:27.000 --> 00:00:30.050
+Ünite 5 ila 17 volt ile çalışır.
+
+00:00:30.150 --> 00:00:32.190
+Sonra İHA'yı açın ve uyduları kontrol edin,
+
+00:00:32.190 --> 00:00:33.710
+kapağı kapatmadan önce.
+
+00:00:33.900 --> 00:00:35.340
+Üçüncü adım: montaj.
+
+00:00:35.340 --> 00:00:37.890
+İki kabloyu anten kapağından dışarı alın
+
+00:00:37.890 --> 00:00:39.940
+ve üniteyi ara ayaklarla yükseltin,
+
+00:00:39.940 --> 00:00:41.400
+böylece hava onu soğutur.
+
+00:00:41.650 --> 00:00:43.900
+Filonuz veya başka bir modeliniz mi var?
+
+00:00:43.960 --> 00:00:45.120
+Modeli bize yazın.
+
+00:00:45.120 --> 00:00:48.400
+Tam kılavuz: lxinfox.com
