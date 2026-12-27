@@ -898,3 +898,5 @@ html .ru main table.t:has(thead) td a.mono{white-space:nowrap!important;word-bre
 @media (max-width:760px){.ftr .cols>*{min-width:0;overflow-wrap:anywhere}}
 @media (max-width:760px){body:not(.ru):not(.ar) .ftr .cols>:nth-child(-n+2){grid-column:1/-1}}
 .ann .nw{white-space:nowrap}.tbl-hint{margin:14px 0 6px!important}.tbl-hint+.tbl-wrap{margin-top:0}
+
+.rq-more{margin:4px 0 18px;border-top:1px solid rgba(0,0,0,.14);padding-top:12px}.rq-more>summary{cursor:pointer;font-weight:600}
