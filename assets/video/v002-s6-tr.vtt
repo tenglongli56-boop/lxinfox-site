@@ -1,0 +1,52 @@
+WEBVTT
+
+00:00:00.050 --> 00:00:02.350
+Kendi hava aracınıza karıştırma koruması mı ekliyorsunuz?
+
+00:00:02.350 --> 00:00:04.180
+Bir parça değişir ya da iki.
+
+00:00:05.130 --> 00:00:07.420
+Bir parça: RF çıkışını kullanın.
+
+00:00:07.420 --> 00:00:09.900
+Ünite, anteninizin yerini alır.
+
+00:00:09.900 --> 00:00:12.760
+Alıcınız kalır, yazılımı da.
+
+00:00:13.260 --> 00:00:15.430
+İki parça: seri çıkışı kullanın.
+
+00:00:15.430 --> 00:00:17.870
+Ünitenin içinde bir alıcı var.
+
+00:00:17.870 --> 00:00:20.680
+Konumu doğrudan otopilota gönderir.
+
+00:00:21.180 --> 00:00:23.480
+NMEA mi, UBX mi?
+
+00:00:23.480 --> 00:00:26.040
+ArduPilot ve PX4 ikisini de okur.
+
+00:00:26.040 --> 00:00:28.280
+UBX varsayılan olarak okunur.
+
+00:00:28.280 --> 00:00:31.180
+NMEA için tek bir parametreyi değiştirin.
+
+00:00:31.680 --> 00:00:32.510
+Peki hangisi?
+
+00:00:32.510 --> 00:00:34.780
+Alıcınız kalsın mı istiyorsunuz? RF'yi seçin.
+
+00:00:34.780 --> 00:00:37.780
+Konum doğrudan otopilota mı gitsin? Seriyi seçin.
+
+00:00:40.280 --> 00:00:41.180
+Hangisi olduğundan emin değil misiniz?
+
+00:00:41.180 --> 00:00:43.060
+Bize yazın. Seçmenize yardımcı olalım.

@@ -1,0 +1,52 @@
+WEBVTT
+
+00:00:00.050 --> 00:00:02.350
+Adding anti-jamming to your own airframe?
+
+00:00:02.350 --> 00:00:04.180
+You replace one part, or two.
+
+00:00:05.130 --> 00:00:07.420
+One part: use the RF output.
+
+00:00:07.420 --> 00:00:09.900
+The terminal takes the place of your antenna.
+
+00:00:09.900 --> 00:00:12.760
+Your receiver stays, and so does its firmware.
+
+00:00:13.260 --> 00:00:15.430
+Two parts: use the serial output.
+
+00:00:15.430 --> 00:00:17.870
+The terminal has a receiver inside.
+
+00:00:17.870 --> 00:00:20.680
+So it sends position straight to the autopilot.
+
+00:00:21.180 --> 00:00:23.480
+NMEA, or UBX?
+
+00:00:23.480 --> 00:00:26.040
+ArduPilot and PX4 read both.
+
+00:00:26.040 --> 00:00:28.280
+UBX is read by default.
+
+00:00:28.280 --> 00:00:31.180
+For NMEA, change one parameter.
+
+00:00:31.680 --> 00:00:32.510
+So, which one?
+
+00:00:32.510 --> 00:00:34.780
+Want to keep your receiver? Go RF.
+
+00:00:34.780 --> 00:00:37.780
+Want position straight into the autopilot? Go serial.
+
+00:00:40.280 --> 00:00:41.180
+Not sure which one?
+
+00:00:41.180 --> 00:00:43.060
+Message us. We will help you choose.
