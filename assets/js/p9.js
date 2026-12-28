@@ -128,7 +128,7 @@
       [].slice.call(node.childNodes).forEach(function (c) {
         if (c.nodeType === 3) {
           var frag = document.createDocumentFragment();
-          c.textContent.split(/(\s+)/).forEach(function (w) {
+          c.textContent.split(/(\s+)(?![^\u2066]*\u2069)/).forEach(function (w) {
             if (!w) return;
             if (/^\s+$/.test(w)) { frag.appendChild(document.createTextNode(w)); return; }
             var s = document.createElement("span"); s.className = "lw"; s.textContent = w; frag.appendChild(s);
@@ -254,12 +254,13 @@
 /* ---------- phase 9 batch 3: technology dossier (cycling highlights, chapter indicator, pause) + beam demo ---------- */
 (function () {
   "use strict";
+  var X = function (s, v) { s = (window.LXT && window.LXT[s]) || s; return v ? s.replace(/\{(\w+)\}/g, function (m, k) { return v[k] === undefined ? m : v[k]; }) : s; };
   var html = document.documentElement, reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var paused = reduce;
   var pb = document.querySelector("[data-pause]");
   if (pb) pb.addEventListener("click", function () {
     paused = !paused; html.classList.toggle("tc-paused", paused);
-    pb.setAttribute("aria-pressed", paused ? "true" : "false"); pb.textContent = paused ? "Resume technical animations" : "Pause technical animations";
+    pb.setAttribute("aria-pressed", paused ? "true" : "false"); pb.textContent = X(paused ? "Resume technical animations" : "Pause technical animations");
   });
   if ("IntersectionObserver" in window) {
     [].slice.call(document.querySelectorAll("[data-cycle]")).forEach(function (el) {
@@ -314,8 +315,8 @@
     path.setAttribute("d", d + "Z");
     var th2 = ang * Math.PI / 180, sx = cx + (R - 10) * Math.sin(th2), sy = cy - (R - 10) * Math.cos(th2);
     src.setAttribute("cx", sx); src.setAttribute("cy", sy); ray.setAttribute("x2", sx); ray.setAttribute("y2", sy);
-    bn.textContent = mode === "adaptive" ? "Toward interference (" + Math.round(ang) + "°)" : "None (fixed pattern)";
-    bs.textContent = auto ? "Auto sweep" : (drag ? "Dragging" : "Manual");
+    bn.textContent = mode === "adaptive" ? X("Toward interference ({a}°)", {a: Math.round(ang)}) : X("None (fixed pattern)");
+    bs.textContent = X(auto ? "Auto sweep" : (drag ? "Dragging" : "Manual"));
   }
   function tick() { if (auto) { ang += dir * 0.35; if (ang > 75 || ang < -75) dir = -dir; if (Math.abs(ang) < 12) ang += dir * 24; draw(); } requestAnimationFrame(tick); }
   function setAng(e) { var r = svg.getBoundingClientRect(), x = (e.clientX - r.left) * 400 / r.width - cx, y = cy - (e.clientY - r.top) * 230 / r.height; ang = Math.max(-85, Math.min(85, Math.atan2(x, Math.max(1, y)) * 180 / Math.PI)); draw(); }
@@ -326,15 +327,16 @@
   [].slice.call(fig.querySelectorAll("[data-mode]")).forEach(function (b, _i, all) {
     b.addEventListener("click", function () { mode = b.dataset.mode; all.forEach(function (x) { var on = x === b; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on ? "true" : "false"); }); draw(); });
   });
-  var pz = fig.querySelector("[data-bpause]"); pz.addEventListener("click", function () { auto = !auto; pz.textContent = auto ? "Pause motion" : "Resume motion"; draw(); });
+  var pz = fig.querySelector("[data-bpause]"); pz.addEventListener("click", function () { auto = !auto; pz.textContent = X(auto ? "Pause motion" : "Resume motion"); draw(); });
   fig.querySelector("[data-breset]").addEventListener("click", function () { ang = 40; mode = "adaptive"; fig.querySelector('[data-mode="adaptive"]').click(); draw(); });
-  if (reduce) pz.textContent = "Resume motion";
+  if (reduce) pz.textContent = X("Resume motion");
   draw(); requestAnimationFrame(tick);
 })();
 
 /* ---------- phase 9 batch 4: "Talk to an engineer" call request -> WhatsApp with the text filled in (no data stored) ---------- */
 (function () {
   "use strict";
+  var X = function (s, v) { s = (window.LXT && window.LXT[s]) || s; return v ? s.replace(/\{(\w+)\}/g, function (m, k) { return v[k] === undefined ? m : v[k]; }) : s; };
   var f = document.getElementById("callreq");
   if (!f) return;
   f.addEventListener("submit", function (e) {
@@ -343,7 +345,7 @@
     // 9p: email optional (the request comes from the visitor's own WhatsApp); only a mistyped address is flagged
     if (em.value && !em.checkValidity()) { em.focus(); em.setAttribute("aria-invalid", "true"); return; }
     em.removeAttribute("aria-invalid");
-    var txt = "Hello INFOX, please call me to discuss a project." + (em.value ? " Email: " + em.value + "." : "") + (tm.value ? " Preferred time: " + tm.value + "." : "");
+    var txt = X("Hello INFOX, please call me to discuss a project.") + (em.value ? X(" Email: {x}.", {x: em.value}) : "") + (tm.value ? X(" Preferred time: {x}.", {x: tm.value}) : "");
     window.open("https://wa.me/" + f.dataset.wa + "?text=" + encodeURIComponent(window.lxRef ? window.lxRef(txt) : txt), "_blank", "noopener");
   });
 })();

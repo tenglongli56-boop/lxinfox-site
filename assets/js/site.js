@@ -2,6 +2,7 @@
 (function () {
   var WA = "8618166126621", MAIL = "litenglong@lxinfox.com";
   var wa = function (t) { return "https://wa.me/" + WA + "?text=" + encodeURIComponent(t); };
+  var X = function (s, v) { s = (window.LXT && window.LXT[s]) || s; return v ? s.replace(/\{(\w+)\}/g, function (m, k) { return v[k] === undefined ? m : v[k]; }) : s; };   // 9zx: text in the language of the page (i18n-xx.js)
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
 
   // 9zh: where the visit came from (video, social post, search), so an enquiry can be traced to it. First page of the visit only: utm_* or the
@@ -27,11 +28,11 @@
     for (var i = 0; i < L.length; i++) if (L[i][0].test(SRC.s)) return L[i][1] + (SRC.c ? "-" + SRC.c : "");
     return "";
   })();
-  window.lxRef = function (t) { return CODE && t.indexOf("(ref: ") < 0 ? t.replace(/\s+$/, "") + " (ref: " + CODE + ")" : t; };
+  window.lxRef = function (t) { if (CODE && /\(ref: (tr|ar|ru)\)/.test(t)) return t.replace(/\(ref: (tr|ar|ru)\)/, "(ref: $1-" + CODE + ")"); return CODE && t.indexOf("(ref: ") < 0 ? t.replace(/\s+$/, "") + " (ref: " + CODE + ")" : t; };
   document.addEventListener("click", function (e) {
     var a = e.target.closest ? e.target.closest('a[href^="https://wa.me/"]') : null; if (!a) return;
     try {
-      var u = new URL(a.href), t = u.searchParams.get("text") || "Hello INFOX, I have a question about: " + document.title.replace(/ \| INFOX$/, "") + ".";
+      var u = new URL(a.href), t = u.searchParams.get("text") || X("Hello INFOX, I have a question about: {x}.", {x: document.title.replace(/ \| INFOX$/, "")});
       a.href = u.origin + u.pathname + "?text=" + encodeURIComponent(window.lxRef(t));
     } catch (x) {}
   }, true);
@@ -41,7 +42,7 @@
   if (btn && nav) btn.addEventListener("click", function () {
     var open = nav.classList.toggle("open");
     btn.setAttribute("aria-expanded", open ? "true" : "false");
-    var ml = {ru: ["Закрыть", "Меню"], ar: ["إغلاق", "القائمة"]}[document.documentElement.lang] || ["Close", "Menu"]; btn.textContent = ml[open ? 0 : 1];
+    btn.textContent = X(open ? "Close" : "Menu");
   });
 
   // product selector (/products/)
@@ -49,22 +50,22 @@
   if (pd) {
     var P = JSON.parse(pd.textContent);
     var f = function (id) { return document.getElementById(id); };
-    var kg = function (g) { return g >= 1000 ? (Math.round(g / 10) / 100) + " kg" : g + " g"; };
+    var kg = function (g) { var l = document.documentElement.lang, s = g >= 1000 ? (Math.round(g / 10) / 100) + (l === "ru" ? " кг" : " kg") : g + (l === "ru" ? " г" : " g"); return l === "ru" || l === "tr" ? s.replace(".", ",") : s; };
     var run = function () {
       var j = +f("fJ").value, s = f("fS").value, w = +f("fP").value, g = f("fG").value;
       var r = P.filter(function (p) { return p.j >= j && (s === "any" || p.a) && p.w <= w && (g === "any" || p.g); });
       var out = f("selout");
       if (!r.length) {
-        out.innerHTML = '<div class="sel-res"><span>No single terminal matches all of these. We may be able to adapt one.</span><a class="btn wa sm" target="_blank" rel="noopener" href="' +
-          wa("Hello INFOX, I need a terminal for up to " + j + " jammers" + (s === "yes" ? " with anti-spoofing" : "") + ", platform limit " + (w > 99999 ? "none" : kg(w)) + ".") + '">Ask us on WhatsApp</a></div>';
+        out.innerHTML = '<div class="sel-res"><span>' + X("No single terminal matches all of these. We may be able to adapt one.") + '</span><a class="btn wa sm" target="_blank" rel="noopener" href="' +
+          wa(X("Hello INFOX, I need a terminal for up to {j} jammers{as}, platform limit {w}.", {j: j, as: s === "yes" ? X(" with anti-spoofing") : "", w: w > 99999 ? X("none") : kg(w)})) + '">' + X("Ask us on WhatsApp") + "</a></div>";
         return;
       }
       out.innerHTML = r.slice(0, 3).map(function (p) {
         return '<div class="sel-res"><div><span class="mono">' + esc(p.m) + '</span>' + (p.a ? ' <span class="tag as">AJ + AS</span>' : ' <span class="tag">AJ</span>') +
-          '<br><span class="note">' + p.e + " elements · up to " + p.j + " jammers · ≤ " + kg(p.w) + " · ≤ " + p.p + " W · " + esc(p.sig) + '</span></div>' +
-          '<div class="btns" style="margin:0"><a class="btn sm" href="/products/' + p.s + '/">View</a><a class="btn wa sm" target="_blank" rel="noopener" href="' +
-          wa("Hello INFOX, I'm interested in " + p.m + ".") + '">WhatsApp</a></div></div>';
-      }).join("") + (r.length > 3 ? '<p class="note">+' + (r.length - 3) + " more match. <a href=\"/products/compare/\">Compare all</a></p>" : "");
+          '<br><span class="note">' + X("{e} elements · up to {j} jammers · ≤ {w} · ≤ {p} W · {s}", {e: p.e, j: p.j, w: kg(p.w), p: p.p, s: esc(p.sig)}) + '</span></div>' +
+          '<div class="btns" style="margin:0"><a class="btn sm" href="' + (window.LXP || "") + '/products/' + p.s + '/">' + X("View") + '</a><a class="btn wa sm" target="_blank" rel="noopener" href="' +
+          wa(X("Hello INFOX, I'm interested in {m}.", {m: p.m})) + '">WhatsApp</a></div></div>';
+      }).join("") + (r.length > 3 ? '<p class="note">' + X("+{n} more match.", {n: r.length - 3}) + ' <a href="' + (window.LXP || "") + '/products/compare/">' + X("Compare all") + "</a></p>" : "");
     };
     ["fJ", "fS", "fP", "fG"].forEach(function (id) { f(id).addEventListener("change", run); });
     run();
@@ -91,7 +92,7 @@
         ["Platform", "platform"], ["Quantity", "quantity"], ["Mounting space / weight", "envelope"], ["Interference expected", "rf_environment"]];
       var body = rows.map(function (r) { return r[0] + ": " + v(r[1]); }).join("\n") + "\nTerminal: " + model + "\n\n" + v("message") + "\n\n(sent from lxinfox.com" + (CODE ? ", ref: " + CODE : "") + ")";
       if (!key) { fallback(model, body); return; }
-      btn.disabled = true; btn.textContent = "Sending…";
+      btn.disabled = true; btn.textContent = X("Sending…");
       // 9p: only the email is required (Owner: no hurdles for any interested visitor); the subject names whoever is known
       var who = v("company") || v("name") || v("email");
       var data = {access_key: key, subject: "lxinfox.com request – " + model + " – " + who, from_name: "lxinfox.com", replyto: v("email")};
@@ -109,7 +110,7 @@
           var ok = document.getElementById("rfq-sent"); if (ok) ok.style.display = "block";
           try { if (window.clarity) window.clarity("event", "rfq_sent"); } catch (x) {}
         })
-        .catch(function () { btn.disabled = false; btn.textContent = "Send request"; fallback(model, body); });
+        .catch(function () { btn.disabled = false; btn.textContent = X("Send request"); fallback(model, body); });
     });
   }
 })();
@@ -126,7 +127,7 @@
     src.srcset = base + k + "-600.webp 600w, " + base + k + ".webp 1200w";
     img.srcset = base + k + "-600.jpg 600w, " + base + k + ".jpg 1200w";
     img.src = base + k + "-600.jpg";
-    img.alt = t.getAttribute("aria-label").replace("Show ", "").replace(" view", "") + " view";
+    img.alt = t.getAttribute("aria-label").replace("Show ", "").replace(" view", "") + (window.LXT ? "" : " view");
     g.querySelectorAll(".gthumb").forEach(function (x) { x.classList.toggle("on", x === t); });
   });
 })();
@@ -157,7 +158,7 @@
       io.unobserve(e.target);
       var fr = document.createElement("iframe");
       fr.src = e.target.getAttribute("data-src");
-      fr.title = "Interactive 3D model of the TX-S65-4CH-SNB";
+      fr.title = (window.LXT || {})["Interactive 3D model of the TX-S65-4CH-SNB"] || "Interactive 3D model of the TX-S65-4CH-SNB";
       var box = e.target.querySelector(".asm-box");
       // no WebGL (some locked-down or cloud browsers): the iframe never becomes ready; drop it after 60 s, the poster stays
       try { var c = document.createElement("canvas"); if (!(c.getContext("webgl2") || c.getContext("webgl"))) return; } catch (x) { return; }
@@ -179,7 +180,7 @@
     if (/^https:\/\/wa\.me\//.test(h)) ev("whatsapp_click");
     else if (/^mailto:/.test(h)) ev("email_click");
     else if (/\.pdf(\?|#|$)/i.test(h)) ev("pdf_download");
-    else if (/^\/contact\//.test(h)) ev("quote_click");
+    else if (/^(\/(tr|ar|ru))?\/contact\//.test(h)) ev("quote_click");
     else if (/youtube\.com|youtu\.be/.test(h)) ev("youtube_click");
   }, true);
   document.addEventListener("play", function (e) { var v = e.target; if (v && v.tagName === "VIDEO" && !v.muted) ev("video_play"); }, true);
@@ -201,7 +202,7 @@
     document.querySelectorAll("table.cmp [data-e]").forEach(function (c) { c.style.display = keep(c, f) ? "" : "none"; });
     var hs = document.querySelectorAll("table.cmp thead th[data-e]"), all = hs.length / 2, shown = 0;
     hs.forEach(function (h, i) { if (i < all && h.style.display !== "none") shown++; });
-    var n = bar.querySelector(".cmp-n"); if (n) n.textContent = "Showing " + shown + " of " + all;
+    var n = bar.querySelector(".cmp-n"); if (n) n.textContent = ((window.LXT || {})["Showing {a} of {b}"] || "Showing {a} of {b}").replace("{a}", shown).replace("{b}", all);
     try { if (window.clarity) window.clarity("event", "compare_filter_" + f); } catch (x) {}
   });
 })();

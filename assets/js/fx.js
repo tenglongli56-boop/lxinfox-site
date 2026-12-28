@@ -91,7 +91,7 @@
         Array.prototype.slice.call(node.childNodes).forEach(function (c) {
           if (c.nodeType === 3 && c.textContent.trim()) {
             var frag = document.createDocumentFragment();
-            c.textContent.split(/(\s+)/).forEach(function (w) {
+            c.textContent.split(/(\s+)(?![^\u2066]*\u2069)/).forEach(function (w) {
               if (!w.trim()) { frag.appendChild(document.createTextNode(w)); return; }
               var s = document.createElement("span"); s.className = "rv"; s.style.transitionDelay = (n++ * 45) + "ms"; s.textContent = w; frag.appendChild(s);
             });
@@ -121,23 +121,25 @@
     var cards = [].slice.call(track.children), btns = [].slice.call(gal.querySelectorAll("[data-ag]")), gq = 0;
     var pad = function (n) { return n < 10 ? "0" + n : "" + n; };
     gal.classList.add("is-strip");
+    var rtl = getComputedStyle(view).direction === "rtl", pad0 = function () { return parseFloat(getComputedStyle(view)[rtl ? "scrollPaddingRight" : "scrollPaddingLeft"]) || 0; };   // 9zx: Arabic runs from the right
+    var off = function (c) { var a = view.getBoundingClientRect(), b = c.getBoundingClientRect(); return rtl ? a.right - pad0() - b.right : b.left - a.left - pad0(); };
     var upd = function () {
       gq = 0;
-      var max = view.scrollWidth - view.clientWidth, x = view.scrollLeft, p = max > 0 ? Math.min(1, x / max) : 1;
+      var max = view.scrollWidth - view.clientWidth, x = Math.abs(view.scrollLeft), p = max > 0 ? Math.min(1, x / max) : 1;
       if (prog) prog.style.transform = "scaleX(" + Math.max(.04, p) + ")";
-      var v0 = view.getBoundingClientRect().left + (parseFloat(getComputedStyle(view).scrollPaddingLeft) || 0), i = 0;
-      cards.forEach(function (c, k) { if (c.getBoundingClientRect().left <= v0 + 8) i = k; });
+      var i = 0;
+      cards.forEach(function (c, k) { if (off(c) <= 8) i = k; });
       if (p > .995) i = cards.length - 1;
       if (cur) cur.textContent = pad(i + 1);
       btns.forEach(function (bt) { bt.disabled = +bt.getAttribute("data-ag") < 0 ? x < 4 : x > max - 4; });
     };
     btns.forEach(function (bt) {
       bt.addEventListener("click", function () {   // jump to a card, about half the visible cards per click (cards differ in width)
-        var dir = +bt.getAttribute("data-ag"), v0 = view.getBoundingClientRect().left + (parseFloat(getComputedStyle(view).scrollPaddingLeft) || 0), i = 0;
-        cards.forEach(function (c, k) { if (c.getBoundingClientRect().left <= v0 + 8) i = k; });
+        var dir = +bt.getAttribute("data-ag"), i = 0;
+        cards.forEach(function (c, k) { if (off(c) <= 8) i = k; });
         var n = Math.max(1, Math.floor(view.clientWidth / cards[0].getBoundingClientRect().width / 2));
         var t = Math.max(0, Math.min(cards.length - 1, i + dir * n));
-        view.scrollBy({left: cards[t].getBoundingClientRect().left - v0, behavior: reduce ? "auto" : "smooth"});
+        view.scrollBy({left: (rtl ? -1 : 1) * off(cards[t]), behavior: reduce ? "auto" : "smooth"});
       });
     });
     view.addEventListener("scroll", function () { if (!gq) gq = requestAnimationFrame(upd); }, {passive: true});
@@ -152,7 +154,7 @@
       if (!es[0].isIntersecting) return;
       fio.disconnect();
       var fr = document.createElement("iframe");
-      fr.src = scene.getAttribute("data-src"); fr.title = "Interactive CRPA test cell, for illustration"; fr.loading = "eager";
+      fr.src = scene.getAttribute("data-src"); fr.title = (window.LXT || {})["Interactive CRPA test cell, for illustration"] || "Interactive CRPA test cell, for illustration"; fr.loading = "eager";
       scene.appendChild(fr); scene.classList.add("live");
     }, {rootMargin: "300px"});
     fio.observe(scene);

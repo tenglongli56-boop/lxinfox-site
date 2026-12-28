@@ -2,7 +2,7 @@
 @font-face{font-family:"Plex Arabic";font-weight:400;font-display:swap;src:url(../fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFC}
 @font-face{font-family:"Plex Arabic";font-weight:500;font-display:swap;src:url(../fonts/ibm-plex-sans-arabic-arabic-500-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFC}
 @font-face{font-family:"Plex Arabic";font-weight:600 700;font-display:swap;src:url(../fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFC}
-.ar{--disp:"Plex Arabic","IBM Plex Sans","Plex Fallback",Tahoma,Arial,sans-serif;--body:"Plex Arabic","IBM Plex Sans","Plex Fallback",Tahoma,Arial,sans-serif;font-family:var(--body);line-height:1.75}
+.ar{--disp:"Plex Arabic","IBM Plex Sans","Plex Fallback",Tahoma,Arial,sans-serif;--body:"Plex Arabic","IBM Plex Sans","Plex Fallback",Tahoma,Arial,sans-serif;--mono:"IBM Plex Mono","Plex Arabic",ui-monospace,Tahoma,monospace;font-family:var(--body);line-height:1.75}
 .ar *{letter-spacing:0!important}
 .ar .eyebrow,.ar .fh,.ar .crumbs,.ar .btn,.ar .note,.ar .tag,.ar th,.ar label,.ar .stats span,.ar .nv-t,.ar .mbar a,.ar .menu-btn,.ar .pill-quote,.ar figcaption{font-family:var(--body);text-transform:none}
 .ar h1,.ar h2,.ar h3{line-height:1.35;font-family:var(--disp)}.ar h1{font-size:clamp(30px,4vw,50px)}.ar h2{font-size:clamp(25px,2.8vw,36px)}
@@ -17,7 +17,7 @@
 .ar .fab{right:auto;left:20px}
 .ar .skip{left:auto;right:-9999px}.ar .skip:focus{right:12px;left:auto}
 .ar .hero .wrap{text-shadow:0 1px 14px rgba(0,0,0,.7)}
-.ar a.arrow::after{display:inline-block;transform:scaleX(-1)}
+.ar a.arrow::after{display:inline-block;margin-right:.35em;transform:scaleX(-1)}
 @media (max-width:960px){.ar .nav .nv-t{display:block}}
 .ar .hp{left:auto!important;right:-9999px!important}
 .ar table.t td.num,.ar table.t td.num small{font-family:var(--body)}
@@ -25,8 +25,6 @@
 @media (min-width:961px){.ar .hero-in{display:flex;flex-direction:column;align-items:flex-end}.ar .hero-in>*{width:min(600px,46%);max-width:none!important}.ar .hero .display{font-size:clamp(38px,4.4vw,62px)}}
 html .ar main table.t td a.mono,html .ar main table.t td bdi{white-space:nowrap!important;word-break:keep-all!important;overflow-wrap:normal!important}
 .ar .tbl-wrap{overflow-x:auto}
-html .ar main .tbl-wrap table.t:has(thead){width:max-content;min-width:100%}
-html .ar main .tbl-wrap table.t:has(thead) td{max-width:420px}
 .ar .ann[hidden]{display:none}
 .ar .ann bdi{white-space:nowrap}
 @media (max-width:600px){.ar main .tbl-wrap table.t:not(:has(thead)) th{width:38%}.ar main .tbl-wrap table.t:not(:has(thead)) th,.ar main .tbl-wrap table.t:not(:has(thead)) td{padding-left:10px;padding-right:10px}}
@@ -34,3 +32,9 @@ html .ar main .tbl-wrap table.t:has(thead) td{max-width:420px}
 /* wide tables on phones: the first column is on the right, more columns are on the left */
 @media (max-width:760px){.ar .tbl-wrap table.t tr>:first-child{left:auto!important;right:0;box-shadow:-1px 0 0 var(--line)!important}
 .ar .tbl-wrap{background:linear-gradient(to right,#fff 45%,rgba(255,255,255,0)) left/30px 100% no-repeat local,radial-gradient(farthest-side at 0 50%,rgba(10,13,16,.2),rgba(10,13,16,0)) left/14px 100% no-repeat scroll,#fff}}
+.ar :is(.pd-3,.pd-chain,.tc-steps,.chap,.sys4,.psteps,.steps4,.nlist,.co-tl,.rq-steps,.tc-six,.tc-v3){padding-right:0}
+.ar .p9body dd{white-space:nowrap}.ar .rq-stats dt{unicode-bidi:plaintext;text-align:right}
+.ar .steps4 li:not(:last-child) h3::after{content:" ←"}.ar .arrow:not(a)::after{content:" ←"}.ar .tc-flow span+span::before{content:"←";left:auto;right:-10px}
+@media (max-width:600px){.ar main table.t:has(thead) tr>:first-child:nth-last-child(3){min-width:116px}}
+@media (max-width:600px){.ar main table.t:has(thead) tr>:last-child:nth-child(3){min-width:104px;padding-left:8px}}
+@media (min-width:961px) and (max-width:1140px){.ar .prc-kv dd{font-size:12px}}

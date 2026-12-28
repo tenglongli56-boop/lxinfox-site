@@ -189,7 +189,7 @@ function loop(now) {
     renderAt(t + dt);
     if (t >= DURATION) {
       playing = false;
-      if (parentIdx) parentIdx.textContent = 'FIG. 00 / MOVE CURSOR';
+      if (parentIdx) parentIdx.textContent = (new URLSearchParams(location.search).get("t")||"FIG. 00 / MOVE CURSOR");
     }
   }
   var easePtr = 1 - Math.exp(-dt * 6);
