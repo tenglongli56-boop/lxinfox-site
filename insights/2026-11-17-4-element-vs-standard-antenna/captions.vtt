@@ -1,0 +1,40 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:00.860
+Same jammer.
+
+00:00:00.860 --> 00:00:03.740
+The ordinary antenna shows zero satellites.
+
+00:00:03.740 --> 00:00:05.760
+This one still shows 35.
+
+00:00:06.010 --> 00:00:08.560
+The jammer is about 15 metres away.
+
+00:00:08.560 --> 00:00:11.190
+The original test was filmed in one take.
+
+00:00:11.440 --> 00:00:12.730
+Jammer off: it works.
+
+00:00:12.730 --> 00:00:15.090
+Jammer on: no satellites, no position.
+
+00:00:15.340 --> 00:00:20.300
+The TX-S65 goes from 37 satellites to 35.
+
+00:00:20.300 --> 00:00:22.030
+The position fix stays.
+
+00:00:22.280 --> 00:00:24.450
+Before, during and after the jammer,
+
+00:00:24.450 --> 00:00:28.120
+every position we read stays within 3.3 metres.
+
+00:00:28.870 --> 00:00:31.450
+Four elements, in 65 millimetres.
+
+00:00:31.450 --> 00:00:33.350
+Want the datasheet? Message us.
