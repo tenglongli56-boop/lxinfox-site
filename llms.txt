@@ -42,6 +42,7 @@ Company: INFOX Navigation Technology Sdn. Bhd., 22-11, Wisma UOA II, Jalan Pinan
 
 ## Technical notes and videos
 
+- [TX2504 field test: seven elements vs an ordinary antenna](https://lxinfox.com/insights/2027-01-tx2504-field-test/)
 - [How to test a GNSS anti-jamming terminal: 3 rules](https://lxinfox.com/insights/2026-12-25-how-to-test-anti-jamming-terminal/)
 - [Can you add an anti-jamming antenna to a DJI drone? Six models compared](https://lxinfox.com/insights/2026-12-23-anti-jamming-antenna-dji-drones/)
 - [GNSS jamming vs spoofing, explained in 90 seconds](https://lxinfox.com/insights/2026-12-23-jamming-vs-spoofing-explained/)
