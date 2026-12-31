@@ -5,3 +5,5 @@
 main a[href*="doi.org"]{overflow-wrap:anywhere}
 @media (min-width:961px) and (max-width:1140px){.ru header a:has(+.pill-quote){display:none}}
 @media (min-width:961px){.ru .p9card dl{grid-template-columns:max-content minmax(0,1fr);justify-content:stretch;row-gap:4px;column-gap:12px}.ru .p9card dl>div{display:grid;grid-column:1/-1;grid-template-columns:subgrid;align-items:baseline}}
+/* 9zac: two-column tables fit the phone */
+@media (max-width:760px){html main .tbl-wrap table.t:has(thead):not(:has(tr>:nth-child(3))){width:100%!important;min-width:0!important}}
