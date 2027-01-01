@@ -42,6 +42,8 @@ Company: INFOX Navigation Technology Sdn. Bhd., 22-11, Wisma UOA II, Jalan Pinan
 
 ## Technical notes and videos
 
+- [Cube Orange+: wiring an anti-jamming GNSS terminal](https://lxinfox.com/insights/2026-12-31-cube-orange-plus-anti-jamming-gps-wiring/)
+- [Pixhawk 6X: wiring an anti-jamming GNSS terminal](https://lxinfox.com/insights/2026-12-31-pixhawk-6x-anti-jamming-gps-wiring/)
 - [Anti-jamming on a DJI M400: TX2501 installation in 4 steps](https://lxinfox.com/insights/2026-12-31-tx2501-dji-m400-installation/)
 - [ArduPilot and PX4 under GPS jamming: which parameters to set](https://lxinfox.com/insights/2027-01-ardupilot-px4-gps-jamming-parameters/)
 - [TX2504 field test: seven elements vs an ordinary antenna](https://lxinfox.com/insights/2027-01-tx2504-field-test/)
